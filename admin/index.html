@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin | Yowana Bagasasi</title><style>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin | Yowana Bagasasi</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"><style>
 *{box-sizing:border-box}body{margin:0;background:#f8f5ef;color:#292323;font:15px/1.6 system-ui,sans-serif}header{background:#421923;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}header a{color:#efd4a6}main{max-width:1000px;margin:32px auto;padding:0 20px}h1,h2{line-height:1.2}h1{font-size:30px}h2{font-size:19px;color:#421923}section{background:white;border:1px solid #e4dbcf;border-radius:12px;padding:24px;margin:16px 0}label{display:block;font-weight:600;margin:12px 0 4px}input,textarea{width:100%;border:1px solid #bdb3ab;border-radius:6px;padding:10px;font:inherit;background:white}textarea{min-height:95px;resize:vertical}button,.btn{display:inline-block;border:0;border-radius:6px;background:#421923;color:white;padding:12px 18px;font:600 14px system-ui;cursor:pointer;text-decoration:none}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#eee5d8;color:#421923}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.muted{color:#675b57}#status{white-space:pre-wrap}iframe{width:100%;height:650px;border:1px solid #ddd;border-radius:8px}details{margin:12px 0}summary{cursor:pointer;font-weight:600}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#421923}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #bd9656;outline-offset:2px}
  .doc-row{border:1px solid #e4dbcf;border-radius:10px;padding:18px;margin:12px 0;background:#fffcf7}.doc-row img{display:block;width:180px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin:12px 0}.doc-row .remove{background:#f8e4e4;color:#862b36}.doc-row textarea{min-height:70px} 
 .photo-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
@@ -9,7 +9,49 @@
 .photo-slot button{padding:8px 10px;font-size:12px}
 .photo-count{font-size:13px;font-weight:600;color:#421923}
 @media(max-width:420px){.photo-list{grid-template-columns:1fr}}
-</style></head><body><header><div><strong>YOWANA BAGASASI</strong><br><small>Website Management</small></div><a href="../">Lihat website ↗</a></header><main><h1>Dashboard Admin</h1><p class="muted">Kelola isi website tanpa mengubah kode. Perubahan baru dipublikasikan setelah Anda memilih Simpan ke GitHub.</p><section><h2>Akses publikasi</h2><p>Gunakan token GitHub milik pengelola dengan izin <b>Contents: Read and write</b> khusus repository <b>sttyowanabagasasi/official</b>. Token hanya berada di memori halaman dan dikirim ke API GitHub; tidak disimpan di repository atau browser storage.</p><details><summary>Cara mendapatkan token</summary><p>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained personal access token</a>, pilih pemilik repository, akses hanya repository official, dan izin Contents Read and write. Tetapkan masa berlaku singkat. Jangan bagikan token kepada siapa pun.</p></details><label for="token">Token GitHub</label><input id="token" type="password" autocomplete="off" spellcheck="false"><div class="actions"><button id="connect">Hubungkan GitHub</button><button id="logout" class="secondary">Putuskan akses</button></div><p id="status" role="status" aria-live="polite">Anda dapat mengedit dan melihat pratinjau tanpa token.</p></section><nav><a href="#home">Beranda</a><a href="#profile">Profil</a><a href="#social">Media sosial</a><a href="#activities">Kegiatan</a><a href="#forum-admin">Forum Kesenian</a><a href="#gallery-admin">Dokumentasi</a><a href="#location">Lokasi</a><a href="#contact-admin">Narahubung</a></nav><form id="editor"></form><section id="gallery-admin"><h2>Galeri dokumentasi kegiatan</h2><p class="muted">Tambahkan satu kartu per kegiatan dengan 1–5 foto. Foto pertama menjadi sampul; foto lainnya tampil sebagai galeri. Pilih beberapa foto sekaligus atau tambahkan secara bertahap. Foto dikompresi menjadi JPEG (maksimal 1200 piksel). Gunakan tombol Simpan ke GitHub untuk menerbitkan perubahan.</p><div id="doc-list"></div><button type="button" id="add-doc" class="secondary">+ Tambah dokumentasi</button></section><section><h2>Publikasi</h2><div class="actions"><button id="preview" class="secondary">Pratinjau perubahan</button><button id="publish" disabled>Simpan ke GitHub</button></div><p class="muted">GitHub Pages akan menjalankan deployment otomatis setelah commit berhasil.</p><p class="muted">Pratinjau admin menampilkan seluruh kartu dokumentasi. Fitur geser dan tombol Lihat semua dokumentasi aktif di website publik setelah publikasi.</p><iframe id="frame" title="Pratinjau website" sandbox hidden></iframe></section></main><script>
+
+/* Typography editor */
+#typography-admin{scroll-margin-top:16px}
+.typ-toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:end}
+#typography-admin select,#preview-device{width:100%;min-width:0;border:1px solid #bdb3ab;border-radius:6px;padding:10px;background:white;color:#292323;font:inherit}
+.typ-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.typ-fields label{font-size:13px;line-height:1.35;margin:0 0 5px}
+.typ-fields input,.typ-fields select{padding:8px;min-height:42px;font-size:14px}
+.typ-group{border:1px solid #e4dbcf;border-radius:9px;padding:14px;margin:14px 0;background:#fffcf7}
+.typ-group summary{color:#421923;font-size:15px}
+.typ-field{min-width:0}
+.typ-color{display:flex;gap:6px;align-items:center}
+.typ-color input[type=color]{width:42px;flex:none;padding:4px}
+.typ-color input[type=text]{min-width:0}
+.typ-help{font-size:13px;color:#675b57;margin:4px 0 8px}
+.typ-sample-wrap{padding:20px;border:1px solid #d8cbb9;border-radius:10px;overflow:auto;min-height:95px;max-height:360px;background:#fffdf8;color:#421923}
+.typ-sample{font-family:"DM Sans",system-ui,sans-serif;overflow-wrap:anywhere;white-space:pre-line}
+.typ-field-link{font-size:12px;padding:6px 10px;margin-top:4px;background:#eee5d8;color:#421923}
+.typ-toolbar select:focus-visible,#typography-admin select:focus-visible,#preview-device:focus-visible{outline:3px solid #bd9656;outline-offset:2px}
+.preview-size{max-width:300px;margin-top:14px}
+#frame{display:block;max-width:100%;margin:16px auto 0}
+#frame[hidden]{display:none}
+@media(max-width:700px){.typ-toolbar{grid-template-columns:1fr}.typ-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.typ-fields{grid-template-columns:1fr}.typ-group{padding:10px}#typography-admin{padding:15px}}
+</style></head><body><header><div><strong>YOWANA BAGASASI</strong><br><small>Website Management</small></div><a href="../">Lihat website ↗</a></header><main><h1>Dashboard Admin</h1><p class="muted">Kelola isi website tanpa mengubah kode. Perubahan baru dipublikasikan setelah Anda memilih Simpan ke GitHub.</p><section><h2>Akses publikasi</h2><p>Gunakan token GitHub milik pengelola dengan izin <b>Contents: Read and write</b> khusus repository <b>sttyowanabagasasi/official</b>. Token hanya berada di memori halaman dan dikirim ke API GitHub; tidak disimpan di repository atau browser storage.</p><details><summary>Cara mendapatkan token</summary><p>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained personal access token</a>, pilih pemilik repository, akses hanya repository official, dan izin Contents Read and write. Tetapkan masa berlaku singkat. Jangan bagikan token kepada siapa pun.</p></details><label for="token">Token GitHub</label><input id="token" type="password" autocomplete="off" spellcheck="false"><div class="actions"><button id="connect">Hubungkan GitHub</button><button id="logout" class="secondary">Putuskan akses</button></div><p id="status" role="status" aria-live="polite">Anda dapat mengedit dan melihat pratinjau tanpa token.</p></section><nav><a href="#typography-admin">Pengaturan Penulisan</a><a href="#home">Beranda</a><a href="#profile">Profil</a><a href="#social">Media sosial</a><a href="#activities">Kegiatan</a><a href="#forum-admin">Forum Kesenian</a><a href="#gallery-admin">Dokumentasi</a><a href="#location">Lokasi</a><a href="#contact-admin">Narahubung</a></nav>
+<section id="typography-admin">
+  <h2>Pengaturan Penulisan &amp; Tipografi</h2>
+  <p class="muted">Atur seluruh website, satu bagian, atau teks tertentu. Kolom kosong berarti memakai desain asli atau pengaturan dari lingkup yang lebih umum. Perubahan tidak diterapkan ke website sampai disimpan ke GitHub.</p>
+  <div class="typ-toolbar">
+    <div><label for="typ-target">Teks atau bagian yang diatur</label><select id="typ-target"></select></div>
+    <div><label for="typ-device">Ukuran layar</label><select id="typ-device"><option value="base">Semua layar (dasar)</option><option value="tablet">Tablet &amp; HP (≤ 800 px)</option><option value="mobile">HP (≤ 540 px)</option></select></div>
+  </div>
+  <p id="typ-summary" class="typ-help" role="status" aria-live="polite"></p>
+  <div id="typ-controls"></div>
+  <p class="typ-help">Pratinjau contoh tulisan untuk pilihan aktif. Gunakan pratinjau halaman untuk memeriksa ukuran, warna, dan posisi sebenarnya. Jarak atau lebar yang terlalu besar dapat membuat tata letak berubah, terutama di HP.</p>
+  <div class="typ-sample-wrap" id="typ-sample-wrap"><div class="typ-sample" id="typ-sample"></div></div>
+  <div class="actions">
+    <button type="button" id="typ-preview">Pratinjau halaman</button>
+    <button type="button" id="typ-reset" class="secondary">Reset format pilihan ini</button>
+    <button type="button" id="typ-reset-all" class="secondary">Reset seluruh tipografi</button>
+  </div>
+</section>
+<form id="editor"></form><section id="gallery-admin"><h2>Galeri dokumentasi kegiatan</h2><p class="muted">Tambahkan satu kartu per kegiatan dengan 1–5 foto. Foto pertama menjadi sampul; foto lainnya tampil sebagai galeri. Pilih beberapa foto sekaligus atau tambahkan secara bertahap. Foto dikompresi menjadi JPEG (maksimal 1200 piksel). Gunakan tombol Simpan ke GitHub untuk menerbitkan perubahan.</p><div id="doc-list"></div><button type="button" id="add-doc" class="secondary">+ Tambah dokumentasi</button></section><section><h2>Publikasi</h2><div class="actions"><button id="preview" class="secondary">Pratinjau perubahan</button><button id="publish" disabled>Simpan ke GitHub</button></div><p class="muted">GitHub Pages akan menjalankan deployment otomatis setelah commit berhasil.</p><p class="muted">Pratinjau admin menampilkan seluruh kartu dokumentasi. Fitur geser dan tombol Lihat semua dokumentasi aktif di website publik setelah publikasi.</p><div class="preview-size"><label for="preview-device">Ukuran pratinjau</label><select id="preview-device"><option value="desktop">Desktop (lebar tersedia)</option><option value="tablet">Tablet (768 px)</option><option value="mobile">HP (390 px)</option></select></div><iframe id="frame" title="Pratinjau website" sandbox hidden></iframe></section></main><script>
 "use strict";
 const api="https://api.github.com/repos/sttyowanabagasasi/official", $=id=>document.getElementById(id);
 let source="",sha="",token="",doc=null;
@@ -24,8 +66,328 @@ const groups=[
 const fields=[];
 const MAX_PHOTOS=5;
 let docs=[],busy=true;
+
+// Typography: only allow known selectors, CSS properties and validated values.
+const TYPO_MODES=["base","tablet","mobile"];
+const TYPO_FONTS=[
+  ["dm","DM Sans (font website)",'"DM Sans",system-ui,sans-serif'],
+  ["cormorant","Cormorant Garamond (font judul)",'"Cormorant Garamond",Georgia,serif'],
+  ["arial","Arial","Arial,sans-serif"],["georgia","Georgia","Georgia,serif"],
+  ["times","Times New Roman",'"Times New Roman",serif'],["verdana","Verdana","Verdana,sans-serif"],
+  ["tahoma","Tahoma","Tahoma,sans-serif"],["trebuchet","Trebuchet MS",'"Trebuchet MS",sans-serif'],
+  ["courier","Courier New",'"Courier New",monospace'],["system","System UI","system-ui,sans-serif"]
+];
+const opt=(value,label=value,css=value)=>[value,label,css];
+const choice=(key,label,options,css=key)=>({key,label,css,type:"choice",options});
+const num=(key,label,min,max,step,unit,css=key)=>({key,label,css,type:"number",min,max,step,unit});
+const color=(key,label,css=key)=>({key,label,css,type:"color"});
+const TYPO_GROUPS=[
+  ["Font & tampilan",[
+    choice("font-family","Jenis font",TYPO_FONTS),
+    num("font-size","Ukuran font (px)",8,120,1,"px"),
+    choice("font-weight","Ketebalan",["100","200","300","400","500","600","700","800","900"].map(v=>opt(v,({400:"400 – Normal",600:"600 – Semi-bold",700:"700 – Bold"})[v]||v))),
+    choice("font-style","Gaya huruf",[opt("normal","Normal"),opt("italic","Miring")]),
+    color("color","Warna teks"),color("background-color","Warna latar teks"),
+    choice("text-decoration-line","Dekorasi",[opt("none","Tanpa garis"),opt("underline","Garis bawah"),opt("line-through","Coret")]),
+    choice("text-transform","Kapitalisasi",[opt("none","Asli"),opt("uppercase","HURUF BESAR"),opt("lowercase","huruf kecil"),opt("capitalize","Awal Kata Besar")])
+  ]],
+  ["Perataan & jarak tulisan",[
+    choice("text-align","Perataan teks",[opt("left","Kiri"),opt("center","Tengah"),opt("right","Kanan"),opt("justify","Rata kiri-kanan")]),
+    num("line-height","Jarak baris (kali ukuran font)",0.8,3.5,0.05,""),
+    num("letter-spacing","Jarak antarhuruf (px)",-3,15,0.1,"px"),
+    num("word-spacing","Jarak antarkata (px)",-3,30,0.1,"px"),
+    num("text-indent","Inden awal paragraf (px)",0,150,1,"px"),
+    choice("white-space","Pembungkusan baris",[opt("normal","Otomatis"),opt("pre-line","Pertahankan baris baru"),opt("pre-wrap","Pertahankan spasi dan baris baru"),opt("nowrap","Satu baris (hati-hati di HP)")])
+  ]],
+  ["Posisi & lebar teks",[
+    choice("align-self","Posisi dalam flex/grid",[opt("auto","Otomatis"),opt("start","Awal"),opt("center","Tengah"),opt("end","Akhir"),opt("stretch","Penuhi ruang")]),
+    choice("justify-self","Posisi horizontal dalam grid",[opt("auto","Otomatis"),opt("start","Kiri"),opt("center","Tengah"),opt("end","Kanan"),opt("stretch","Penuhi ruang")]),
+    num("width","Lebar elemen (%)",10,100,1,"%"),
+    num("max-width","Batas lebar teks (px)",40,1400,1,"px"),
+    num("margin-top","Margin atas (px)",-40,160,1,"px"),
+    num("margin-right","Margin kanan (px)",-40,160,1,"px"),
+    num("margin-bottom","Margin bawah (px)",-40,160,1,"px"),
+    num("margin-left","Margin kiri (px)",-40,160,1,"px"),
+    num("padding-top","Jarak dalam atas (px)",0,100,1,"px"),
+    num("padding-right","Jarak dalam kanan (px)",0,100,1,"px"),
+    num("padding-bottom","Jarak dalam bawah (px)",0,100,1,"px"),
+    num("padding-left","Jarak dalam kiri (px)",0,100,1,"px")
+  ]]
+];
+const TYPO_PROPS=TYPO_GROUPS.flatMap(group=>group[1]);
+const TYPO_TEXT="h1,h2,h3,h4,p,.section-label,.overline,.nav a,.brand b,.brand small,.button,.hero-bottom>span,.social-name,.social-card strong,.social-link,.activity-number,.forum-platform,.forum-handle,.forum-action,.doc-info time,.doc-photo-count,.gallery-toggle,.gallery-position,.back-top,.contact-name,.contact-number,.contact-action,.footer-bottom>span";
+const TYPO_SECTIONS=[["beranda","Beranda"],["profil","Profil"],["media","Media sosial"],["kegiatan","Kegiatan"],["forum-kesenian","Forum Kesenian"],["dokumentasi","Dokumentasi"],["lokasi","Lokasi"],["narahubung","Narahubung"]];
+let typography=Object.create(null);
+function fieldTargetKey(selector){return "field:"+selector;}
+function docTargetKey(item,key){return "doc:"+item.id+":"+key;}
+function newDocId(){return "d-"+crypto.randomUUID();}
+function typographyTargets(){
+  const list=[],seen=new Set();
+  const add=(group,key,label,selector,sample)=>{if(seen.has(key))return;seen.add(key);list.push({group,key,label,selector,sample});};
+  add("Seluruh website","all","Seluruh teks",":is(.site-header,main,.footer) :is("+TYPO_TEXT+")");
+  add("Seluruh website","headings","Semua judul (H1, H2, H3, H4)","main h1,main h2,main h3,main h4,.footer h2");
+  add("Seluruh website","paragraphs","Semua paragraf","main p,.footer p");
+  add("Seluruh website","accents","Semua teks aksen judul","main h1 em,main h2 em,main h3 em");
+  add("Seluruh website","labels","Semua label bagian",".section-label,.overline");
+  add("Seluruh website","buttons","Semua teks tombol",".button,.gallery-toggle");
+  add("Bagian website","header","Seluruh teks header",".site-header :is("+TYPO_TEXT+")");
+  for(const [id,label] of TYPO_SECTIONS)add("Bagian website","section:"+id,"Seluruh teks "+label,"#"+id+" :is("+TYPO_TEXT+")");
+  add("Bagian website","footer","Seluruh teks footer",".footer :is("+TYPO_TEXT+")");
+  // More specific selectors appear later so their explicit values take priority.
+  for(const [id,label,items] of groups)for(const [name,selector,attr] of items)
+    if(!attr)add("Teks: "+label,fieldTargetKey(selector),name,selector);
+  const extra=(group,label,selector)=>add("Teks: "+group,fieldTargetKey(selector),label,selector);
+  extra("Header","Nama organisasi",".site-header .brand b");
+  extra("Header","Subjudul organisasi",".site-header .brand small");
+  extra("Header","Tautan menu navigasi",".site-header .nav a");
+  extra("Beranda","Label atas beranda",".hero .eyebrow");
+  extra("Beranda","Teks aksen judul",".hero h1 em");
+  extra("Beranda","Tombol Jelajahi Kegiatan",".hero-actions .button-gold");
+  extra("Beranda","Tombol Ikuti Kami",".hero-actions .button-outline");
+  extra("Beranda","Teks bawah beranda",".hero-bottom>span");
+  for(const [id,label] of TYPO_SECTIONS){
+    if(id==="beranda"||id==="narahubung")continue;
+    extra(label,"Judul bagian","#"+id+" h2");
+    extra(label,"Teks aksen judul","#"+id+" h2 em");
+    extra(label,"Label nomor bagian","#"+id+" .section-label");
+    extra(label,"Subjudul kecil","#"+id+" .overline");
+    if(["media","kegiatan","dokumentasi"].includes(id))extra(label,"Deskripsi pengantar","#"+id+" .heading-note");
+  }
+  extra("Media sosial","Nama platform",".social-card .social-name");
+  extra("Media sosial","Teks ajakan membuka akun",".social-card .social-link");
+  extra("Kegiatan","Nomor kartu kegiatan",".activity-number");
+  extra("Forum Kesenian","Nama platform",".forum-platform");
+  extra("Forum Kesenian","Username Instagram","#forum-instagram .forum-handle");
+  extra("Forum Kesenian","Username TikTok","#forum-tiktok .forum-handle");
+  extra("Forum Kesenian","Teks ajakan membuka akun",".forum-action");
+  extra("Dokumentasi","Semua judul kartu dokumentasi","#gallery-grid .doc-info h3");
+  extra("Dokumentasi","Semua tanggal dokumentasi","#gallery-grid .doc-info time");
+  extra("Dokumentasi","Semua deskripsi dokumentasi","#gallery-grid .doc-info p");
+  extra("Dokumentasi","Jumlah foto","#gallery-grid .doc-photo-count");
+  extra("Dokumentasi","Tombol lihat semua",".gallery-toggle");
+  extra("Dokumentasi","Indikator posisi slide",".gallery-position");
+  extra("Lokasi","Tombol Google Maps",".location .button");
+  extra("Footer","Nama organisasi",".footer-brand b");
+  extra("Footer","Subjudul organisasi",".footer-brand small");
+  extra("Footer","Slogan footer",".footer-top p");
+  extra("Footer","Tautan kembali ke atas",".back-top");
+  extra("Footer","Judul Narahubung","#contact-heading");
+  extra("Footer","Deskripsi Narahubung",".footer-contact-intro p");
+  extra("Footer","Teks Chat WhatsApp",".contact-action");
+  extra("Footer","Hak cipta",".footer-bottom>span:first-child");
+  extra("Footer","Salam penutup",".footer-bottom>span:last-child");
+  for(const item of docs){
+    if(!/^d-[a-z0-9-]{1,60}$/.test(item.id))continue;
+    const prefix='#gallery-grid .doc-card[data-typography-id="'+item.id+'"] .doc-info ';
+    const group="Dokumentasi: "+(item.title.trim()||"Kegiatan baru");
+    add(group,docTargetKey(item,"title"),"Judul kegiatan",prefix+"h3",()=>item.title);
+    add(group,docTargetKey(item,"date"),"Tanggal kegiatan",prefix+"time",()=>item.date?new Date(item.date+"T00:00:00Z").toLocaleDateString("id-ID",{dateStyle:"long",timeZone:"UTC"}):"Tanggal kegiatan");
+    add(group,docTargetKey(item,"description"),"Deskripsi",prefix+"p",()=>item.description);
+  }
+  return list;
+}
+function cssValue(prop,value){
+  const v=String(value??"").trim();
+  if(!v)return null;
+  if(prop.type==="choice"){
+    const entry=prop.options.find(o=>o[0]===v);
+    if(!entry)throw Error("Pilihan tidak valid.");
+    return entry[2];
+  }
+  if(prop.type==="color"){
+    if(!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(v))throw Error("Gunakan kode warna HEX, misalnya #421923.");
+    return v.toLowerCase();
+  }
+  if(!/^-?(?:\d+\.?\d*|\.\d+)$/.test(v))throw Error("Masukkan angka yang valid.");
+  const n=Number(v);
+  if(!Number.isFinite(n)||n<prop.min||n>prop.max)throw Error("Angka harus antara "+prop.min+" dan "+prop.max+".");
+  return String(n)+prop.unit;
+}
+function cleanTypography(){
+  const clean=Object.create(null);
+  for(const target of typographyTargets()){
+    const current=typography[target.key];
+    if(!current||typeof current!=="object")continue;
+    for(const mode of TYPO_MODES){
+      const raw=current[mode];if(!raw||typeof raw!=="object")continue;
+      for(const prop of TYPO_PROPS){
+        if(!Object.prototype.hasOwnProperty.call(raw,prop.key))continue;
+        let value;
+        try{value=cssValue(prop,raw[prop.key]);}
+        catch(e){throw Error(target.label+" — "+prop.label+": "+e.message);}
+        if(value===null)continue;
+        if(!clean[target.key])clean[target.key]=Object.create(null);
+        if(!clean[target.key][mode])clean[target.key][mode]=Object.create(null);
+        clean[target.key][mode][prop.key]=String(raw[prop.key]).trim();
+      }
+    }
+  }
+  return clean;
+}
+const TYPO_INHERITED=new Set(["font-family","font-size","font-weight","font-style","color","line-height","letter-spacing","word-spacing","text-transform","text-decoration-line","white-space"]);
+function typographyRules(clean){
+  const rules=[];
+  for(const target of typographyTargets()){
+    const settings=clean[target.key];if(!settings)continue;
+    for(const mode of TYPO_MODES){
+      const values=settings[mode];if(!values)continue;
+      const declarations=[],emphasis=[];
+      for(const prop of TYPO_PROPS){
+        const v=cssValue(prop,values[prop.key]);if(v===null)continue;
+        const decl=prop.css+":"+v+" !important;";
+        declarations.push(decl);
+        if(TYPO_INHERITED.has(prop.key))emphasis.push(decl);
+      }
+      if(!declarations.length)continue;
+      // Equal specificity makes the selected scope's order predictable.
+      let css=":where("+target.selector+"){"+declarations.join("")+"}";
+      if(emphasis.length)css+=":where(:is("+target.selector+") em){"+emphasis.join("")+"}";
+      if(mode==="tablet")css="@media(max-width:800px){"+css+"}";
+      if(mode==="mobile")css="@media(max-width:540px){"+css+"}";
+      rules.push(css);
+    }
+  }
+  return rules.join("\n");
+}
+function applyTypography(next){
+  const clean=cleanTypography();
+  let data=next.getElementById("admin-typography-settings");
+  if(!data){data=next.createElement("script");data.id="admin-typography-settings";data.type="application/json";next.head.append(data);}
+  data.textContent=JSON.stringify(clean);
+  let css=next.getElementById("admin-typography-css");
+  if(!css){css=next.createElement("style");css.id="admin-typography-css";next.head.append(css);}
+  css.textContent=typographyRules(clean);
+}
+function readTypography(){
+  typography=Object.create(null);
+  const node=doc.getElementById("admin-typography-settings");
+  if(!node)return;
+  try{
+    const parsed=JSON.parse(node.textContent);
+    if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))Object.assign(typography,parsed);
+  }catch(e){status("Pengaturan tipografi lama tidak dapat dibaca. Desain asli akan dipakai.");}
+}
+function activeTypographyTarget(){return typographyTargets().find(t=>t.key===$("typ-target").value);}
+function selectedStyle(){
+  const target=activeTypographyTarget(),mode=$("typ-device").value;
+  return target&&typography[target.key]?.[mode]||{};
+}
+function setTypographyValue(key,value){
+  const target=activeTypographyTarget(),mode=$("typ-device").value;
+  if(!target||!TYPO_MODES.includes(mode))return;
+  if(!typography[target.key])typography[target.key]=Object.create(null);
+  if(!typography[target.key][mode])typography[target.key][mode]=Object.create(null);
+  const settings=typography[target.key][mode];
+  if(String(value).trim()==="")delete settings[key];else settings[key]=String(value);
+  refreshTypographySample();
+}
+function refreshTypographySample(){
+  const target=activeTypographyTarget(),sample=$("typ-sample"),wrap=$("typ-sample-wrap");
+  if(!target||!sample)return;
+  const modes=TYPO_MODES.slice(0,TYPO_MODES.indexOf($("typ-device").value)+1);
+  const field=fields.find(f=>!f.attr&&f.selector===target.selector);
+  const node=doc?.querySelector(target.selector);
+  sample.textContent=(target.sample?target.sample():field?field.el.value:node?.textContent?.trim())||"Contoh teks — Yowana Bagasasi";
+  const dark=!!node?.closest(".hero,.dark-section,.gallery,.footer")&&!node?.closest(".social-card,.doc-card");
+  wrap.style.background=dark?"#31151d":"#fffdf8";
+  wrap.style.color=dark?"#fff8ed":"#421923";
+  sample.removeAttribute("style");
+  if(node?.matches("h1,h2,h3,h4,em")){sample.style.fontFamily='"Cormorant Garamond",Georgia,serif';sample.style.fontSize="30px";}
+  for(const mode of modes){
+    const state=typography[target.key]?.[mode]||{};
+    for(const prop of TYPO_PROPS){try{const v=cssValue(prop,state[prop.key]);if(v!==null)sample.style.setProperty(prop.css,v);}catch(e){}}
+  }
+  const count=Object.keys(selectedStyle()).length;
+  $("typ-summary").textContent=count?count+" pengaturan khusus pada pilihan layar ini.": "Belum ada pengaturan khusus pada pilihan layar ini.";
+}
+function renderTypographyControls(){
+  const host=$("typ-controls");host.replaceChildren();
+  const values=selectedStyle();
+  TYPO_GROUPS.forEach(([title,props],index)=>{
+    const detail=document.createElement("details");detail.className="typ-group";detail.open=index<2;
+    const summary=document.createElement("summary");summary.textContent=title;
+    const grid=document.createElement("div");grid.className="typ-fields";
+    for(const prop of props){
+      const wrap=document.createElement("div");wrap.className="typ-field";
+      const label=document.createElement("label");label.textContent=prop.label;
+      const el=document.createElement(prop.type==="choice"?"select":"input");
+      el.id="typ-prop-"+prop.key;label.htmlFor=el.id;
+      if(prop.type==="choice"){
+        const defaultOpt=document.createElement("option");defaultOpt.value="";defaultOpt.textContent="Default / ikuti tema";el.append(defaultOpt);
+        for(const [v,label] of prop.options){const o=document.createElement("option");o.value=v;o.textContent=label;el.append(o);}
+      }else if(prop.type==="number"){
+        el.type="number";el.min=prop.min;el.max=prop.max;el.step=prop.step;el.placeholder="Default";
+      }else{el.type="text";el.placeholder="#HEX atau kosong";el.maxLength=7;el.spellcheck=false;}
+      el.value=values[prop.key]??"";
+      wrap.append(label);
+      if(prop.type==="color"){
+        const line=document.createElement("div");line.className="typ-color";
+        const picker=document.createElement("input");picker.type="color";picker.setAttribute("aria-label","Pilih "+prop.label.toLowerCase());
+        const syncPicker=()=>{let hex=el.value.trim();if(/^#[0-9a-f]{3}$/i.test(hex))hex="#"+[...hex.slice(1)].map(x=>x+x).join("");picker.value=/^#[0-9a-f]{6}$/i.test(hex)?hex:"#421923";};
+        syncPicker();picker.oninput=()=>{el.value=picker.value;setTypographyValue(prop.key,el.value);};
+        el.oninput=()=>{syncPicker();setTypographyValue(prop.key,el.value);};
+        line.append(el,picker);wrap.append(line);
+      }else{
+        el.oninput=()=>setTypographyValue(prop.key,el.value);
+        el.onchange=()=>setTypographyValue(prop.key,el.value);
+        wrap.append(el);
+      }
+      grid.append(wrap);
+    }
+    detail.append(summary,grid);host.append(detail);
+  });
+  refreshTypographySample();syncControls();
+}
+function refreshTypographyTargets(){
+  const select=$("typ-target"),old=select.value,targets=typographyTargets();
+  select.replaceChildren();
+  const groupsByName=new Map();
+  for(const target of targets){
+    if(!groupsByName.has(target.group)){
+      const group=document.createElement("optgroup");group.label=target.group;groupsByName.set(target.group,group);select.append(group);
+    }
+    const option=document.createElement("option");option.value=target.key;option.textContent=target.label;groupsByName.get(target.group).append(option);
+  }
+  select.value=targets.some(t=>t.key===old)?old:"all";
+  if(select.value!==old||!$("typ-controls").children.length)renderTypographyControls();
+  else refreshTypographySample();
+}
+function openTypography(key){
+  refreshTypographyTargets();
+  $("typ-target").value=key;
+  if(!$("typ-target").value)$("typ-target").value="all";
+  renderTypographyControls();
+  $("typography-admin").scrollIntoView({behavior:"smooth",block:"start"});
+  $("typ-target").focus({preventScroll:true});
+}
+function formatButton(key){
+  const b=document.createElement("button");b.type="button";b.className="typ-field-link";b.textContent="Atur format teks";
+  b.onclick=()=>{if(!busy)openTypography(key);};return b;
+}
+$("typ-target").onchange=renderTypographyControls;
+$("typ-device").onchange=renderTypographyControls;
+$("typ-reset").onclick=()=>{
+  if(busy)return;
+  const target=activeTypographyTarget();if(target&&typography[target.key])delete typography[target.key][$("typ-device").value];
+  renderTypographyControls();
+};
+$("typ-reset-all").onclick=()=>{
+  if(busy||!confirm("Kembalikan semua pengaturan tulisan ke desain asli? Isi teks dan foto tidak akan dihapus."))return;
+  typography=Object.create(null);renderTypographyControls();
+};
+function resizePreview(){
+  const width=$("preview-device").value;
+  $("frame").style.width=width==="desktop"?"100%":width==="tablet"?"768px":"390px";
+}
+$("preview-device").onchange=resizePreview;
+$("typ-preview").onclick=()=>{
+  if(busy)return;
+  $("preview-device").value=$("typ-device").value==="base"?"desktop":$("typ-device").value;
+  resizePreview();$("preview").click();
+};
+
 function syncControls(){
-  for(const el of document.querySelectorAll("#editor input,#editor textarea,#doc-list input,#doc-list button,#add-doc,#token,#connect,#logout"))el.disabled=busy||el.dataset.full==="true";
+  for(const el of document.querySelectorAll("#editor input,#editor textarea,#editor button,#doc-list input,#doc-list textarea,#doc-list button,#typography-admin input,#typography-admin select,#typography-admin button,#preview-device,#add-doc,#token,#connect,#logout"))el.disabled=busy||el.dataset.full==="true";
   $("preview").disabled=busy||!source;
   $("publish").disabled=busy||!token||!sha;
 }
@@ -78,7 +440,7 @@ function renderDocs(){
       const input=document.createElement(type==="textarea"?"textarea":"input");
       if(type!=="textarea")input.type=type;
       input.id="doc-"+i+"-"+key;l.htmlFor=input.id;input.value=item[key]||"";
-      input.oninput=()=>item[key]=input.value;row.append(l,input);
+      input.oninput=()=>{item[key]=input.value;if(key==="title")refreshTypographyTargets();else refreshTypographySample();};row.append(l,input,formatButton(docTargetKey(item,key)));
     }
     const count=document.createElement("p");count.className="photo-count";
     count.textContent=item.photos.length+" / "+MAX_PHOTOS+" foto";row.append(count);
@@ -110,17 +472,22 @@ function renderDocs(){
     remove.onclick=()=>{if(busy)return;if(confirm("Hapus kartu dokumentasi ini?")){for(const photo of item.photos)releasePhoto(photo);docs.splice(i,1);renderDocs();}};
     const actions=document.createElement("div");actions.className="actions";actions.append(remove);row.append(actions);list.append(row);
   });
-  syncControls();
+  refreshTypographyTargets();syncControls();
 }
-$("add-doc").onclick=()=>{if(busy)return;docs.push({title:"",date:"",description:"",photos:[]});renderDocs();};
+$("add-doc").onclick=()=>{if(busy)return;docs.push({id:newDocId(),title:"",date:"",description:"",photos:[]});renderDocs();};
 function readDocs(){
   for(const item of docs)for(const photo of item.photos)releasePhoto(photo);
-  docs=Array.from(doc.querySelectorAll("#gallery-grid .doc-card")).map(card=>({
+  const usedIds=new Set();
+  docs=Array.from(doc.querySelectorAll("#gallery-grid .doc-card")).map(card=>{
+    let id=card.getAttribute("data-typography-id")||"";
+    if(!/^d-[a-z0-9-]{1,60}$/.test(id)||usedIds.has(id))id=newDocId();
+    usedIds.add(id);
+    return {id,
     title:card.querySelector("h3")?.textContent||"",
     date:card.querySelector("time")?.getAttribute("datetime")||"",
     description:card.querySelector(".doc-info p")?.textContent||"",
     photos:Array.from(card.querySelectorAll("img")).map(img=>({src:img.getAttribute("src")||""})).filter(photo=>photo.src)
-  }));
+  };});
   renderDocs();
 }
 function validateDocs(){
@@ -136,7 +503,7 @@ function makeGallery(next,preview){
   grid.replaceChildren();
   const ordered=[...docs].sort((a,b)=>b.date.localeCompare(a.date));
   for(const item of ordered){
-    const card=next.createElement("article");card.className="doc-card";
+    const card=next.createElement("article");card.className="doc-card";card.setAttribute("data-typography-id",item.id);
     const thumbs=next.createElement("div");thumbs.className="doc-photos";thumbs.setAttribute("aria-label","Foto tambahan "+item.title);
     item.photos.forEach((photo,j)=>{
       const src=preview&&photo.objectURL?photo.objectURL:photo.src;
@@ -168,7 +535,7 @@ async function uploadDocs(){
   }
 }
 function status(s){$("status").textContent=s}
-function load(html){source=html;doc=new DOMParser().parseFromString(html,"text/html");$("editor").replaceChildren();fields.length=0;for(const [id,title,items] of groups){const section=document.createElement("section");section.id=id;const heading=document.createElement("h2");heading.textContent=title;section.append(heading);for(const [label,selector,attr] of items){const node=doc.querySelector(selector);if(!node)continue;const el=document.createElement(attr?"input":"textarea");if(attr)el.type="url";el.id="field-"+fields.length;const l=document.createElement("label");l.htmlFor=el.id;l.textContent=label;el.value=attr?(node.getAttribute(attr)||""):node.innerText||node.textContent; if(selector===".hero h1"||selector===".address")el.value=Array.from(node.childNodes).map(n=>n.nodeName==="BR"?"\n":n.textContent).join("");section.append(l,el);fields.push({el,selector,attr,original:el.value});}$("editor").append(section);}readDocs();}
+function load(html){source=html;doc=new DOMParser().parseFromString(html,"text/html");readTypography();$("editor").replaceChildren();fields.length=0;for(const [id,title,items] of groups){const section=document.createElement("section");section.id=id;const heading=document.createElement("h2");heading.textContent=title;section.append(heading);for(const [label,selector,attr] of items){const node=doc.querySelector(selector);if(!node)continue;const el=document.createElement(attr?"input":"textarea");if(attr)el.type="url";el.id="field-"+fields.length;const l=document.createElement("label");l.htmlFor=el.id;l.textContent=label;el.value=attr?(node.getAttribute(attr)||""):node.innerText||node.textContent; if(selector===".hero h1"||selector===".address")el.value=Array.from(node.childNodes).map(n=>n.nodeName==="BR"?"\n":n.textContent).join("");section.append(l,el);fields.push({el,selector,attr,original:el.value});if(!attr){section.append(formatButton(fieldTargetKey(selector)));el.addEventListener("input",refreshTypographySample);}}$("editor").append(section);}readDocs();renderTypographyControls();}
 function setForumLink(node,value){
   const raw=value.trim(),instagram=node.id==="forum-instagram";
   const handle=node.querySelector(".forum-handle"),action=node.querySelector(".forum-action");
@@ -195,7 +562,7 @@ for(const contact of next.querySelectorAll(".footer-contact-card")){
   if(!/^628\d{7,11}$/.test(digits))throw Error("Masukkan nomor WhatsApp Indonesia yang valid (08... atau +628...).");
   contact.setAttribute("href","https://wa.me/"+digits);
 }
-makeGallery(next,preview);if(preview){for(const node of next.querySelectorAll("#gallery-grid img,#gallery-grid a,.brand-mark img,.hero-seal img")){const attr=node.tagName==="IMG"?"src":"href";const value=node.getAttribute(attr);if(value&&value.startsWith("images/"))node.setAttribute(attr,new URL("../"+value,location.href).href);}}return "<!DOCTYPE html>\n"+next.documentElement.outerHTML}
+makeGallery(next,preview);applyTypography(next);if(preview){for(const node of next.querySelectorAll("#gallery-grid img,#gallery-grid a,.brand-mark img,.hero-seal img")){const attr=node.tagName==="IMG"?"src":"href";const value=node.getAttribute(attr);if(value&&value.startsWith("images/"))node.setAttribute(attr,new URL("../"+value,location.href).href);}}return "<!DOCTYPE html>\n"+next.documentElement.outerHTML}
 async function request(path,options={}){const res=await fetch(api+path,{...options,headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,...options.headers}});const data=await res.json();if(!res.ok)throw Error(data.message||"GitHub HTTP "+res.status);return data}
 function decode(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)))}
 function encode(s){const bytes=new TextEncoder().encode(s);let raw="";for(const b of bytes)raw+=String.fromCharCode(b);return btoa(raw)}
@@ -212,13 +579,13 @@ $("connect").onclick=async()=>{
   finally{busy=false;syncControls();}
 };
 $("logout").onclick=()=>{if(busy)return;token="";sha="";$("token").value="";syncControls();status("Akses diputuskan.");};
-$("preview").onclick=()=>{if(busy)return;try{$("frame").srcdoc=build(true);$("frame").hidden=false;$("frame").scrollIntoView({behavior:"smooth"});}catch(e){status(e.message);}};
+$("preview").onclick=()=>{if(busy)return;try{resizePreview();$("frame").srcdoc=build(true);$("frame").hidden=false;$("frame").scrollIntoView({behavior:"smooth"});}catch(e){status(e.message);}};
 $("publish").onclick=async()=>{
   if(busy||!token||!sha)return;
   if(!confirm("Publikasikan perubahan ke website resmi?"))return;
   busy=true;syncControls();
   try{
-    validateDocs();status("Mengunggah foto dan menyimpan perubahan...");
+    validateDocs();cleanTypography();status("Mengunggah foto dan menyimpan perubahan...");
     await uploadDocs();const html=build();
     const data=await request("/contents/index.html",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Update website via admin dashboard",content:encode(html),sha,branch:"main"})});
     sha=data.content.sha;load(html);
