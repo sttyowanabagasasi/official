@@ -31,13 +31,14 @@ Repository: https://github.com/sttyowanabagasasi/official
 6. GitHub Actions akan menerbitkan pembaruan setelah proses build selesai.
 
 ## Menambahkan dokumentasi foto
-1. Unggah foto kegiatan ke folder `images/`.
-2. Buka `index.html` dan cari bagian `gallery-grid`.
-3. Ganti placeholder galeri dengan elemen gambar, misalnya:
-   `<figure><img src="images/nama-foto.jpg" alt="Dokumentasi kegiatan"><figcaption>Nama kegiatan · Tahun</figcaption></figure>`
-4. Gunakan foto milik organisasi dan pastikan seluruh anggota yang tampak telah menyetujui publikasinya.
+1. Buka dashboard admin di https://sttyowanabagasasi.github.io/official/admin/ dan hubungkan GitHub dengan token pribadi pengelola.
+2. Pada bagian Galeri dokumentasi kegiatan, buka kartu yang sudah ada atau klik **+ Tambah dokumentasi**.
+3. Isi nama dan tanggal kegiatan serta deskripsi opsional. Tambahkan 1–5 foto JPEG, PNG, atau WebP, sekaligus atau bertahap.
+4. Foto pertama tampil sebagai sampul; gunakan **Jadikan sampul** pada foto lain untuk menggantinya. Foto dapat diganti atau dihapus satu per satu.
+5. Pilih **Pratinjau perubahan**, lalu **Simpan ke GitHub**. Setelah deployment berhasil, foto tampil di website; klik gambar untuk melihat ukuran penuh.
+6. Gunakan foto milik organisasi dan pastikan seluruh anggota yang tampak telah menyetujui publikasinya.
 
 ## Catatan konten
-Informasi profil, visi, tautan media sosial, dan alamat telah dimasukkan berdasarkan data yang diberikan. Bagian dokumentasi masih berupa placeholder dan perlu diganti dengan foto kegiatan aktual organisasi. Periksa kembali alamat dan detail organisasi sebelum publikasi resmi.
+Informasi profil, visi, tautan media sosial, dan alamat telah dimasukkan berdasarkan data yang diberikan. Dokumentasi kegiatan dapat dikelola melalui dashboard admin; ketika belum ada kartu, website menampilkan placeholder. Periksa kembali alamat dan detail organisasi sebelum publikasi resmi.
 
 Status: konfigurasi GitHub Pages telah dikonfirmasi oleh pemilik repository; commit ini memicu ulang proses deployment.
