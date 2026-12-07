@@ -42,3 +42,12 @@ Repository: https://github.com/sttyowanabagasasi/official
 Informasi profil, visi, tautan media sosial, dan alamat telah dimasukkan berdasarkan data yang diberikan. Dokumentasi kegiatan dapat dikelola melalui dashboard admin; ketika belum ada kartu, website menampilkan placeholder. Periksa kembali alamat dan detail organisasi sebelum publikasi resmi.
 
 Status: konfigurasi GitHub Pages telah dikonfirmasi oleh pemilik repository; commit ini memicu ulang proses deployment.
+
+## Google Search Console dan mesin pencari
+- Halaman publik memakai URL kanonis `https://sttyowanabagasasi.github.io/official/`, metadata SEO, Open Graph, dan data terstruktur organisasi.
+- Sitemap: https://sttyowanabagasasi.github.io/official/sitemap.xml — hanya memuat halaman publik utama. Bagian navigasi dengan fragmen (#profil, #dokumentasi) bukan halaman terpisah.
+- Dashboard admin dan salinan website lama menggunakan `noindex`.
+- Website menggunakan project GitHub Pages di subfolder /official/. Aturan robots.txt efektif hanya pada root hostname, sehingga tidak ditambahkan robots.txt yang menyesatkan di /official/.
+- Daftarkan properti **Awalan URL** di https://search.google.com/search-console/ dengan URL publik di atas. Pilih Tag HTML, masukkan nilai content pada menu Google & SEO di dashboard admin, simpan, lalu verifikasi setelah deployment.
+- Kirim sitemap.xml di menu Sitemaps dan ajukan pengindeksan halaman utama via Inspeksi URL. Untuk Bing, gunakan https://www.bing.com/webmasters/ dan impor properti Search Console yang sudah terverifikasi.
+- Google dan Bing menentukan waktu crawling dan pengindeksan; publikasi GitHub Pages bukan jaminan tampil atau peringkat tertentu.

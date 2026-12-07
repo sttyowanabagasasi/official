@@ -33,7 +33,18 @@
 #frame[hidden]{display:none}
 @media(max-width:700px){.typ-toolbar{grid-template-columns:1fr}.typ-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.typ-fields{grid-template-columns:1fr}.typ-group{padding:10px}#typography-admin{padding:15px}}
-</style></head><body><header><div><strong>YOWANA BAGASASI</strong><br><small>Website Management</small></div><a href="../">Lihat website ↗</a></header><main><h1>Dashboard Admin</h1><p class="muted">Kelola isi website tanpa mengubah kode. Perubahan baru dipublikasikan setelah Anda memilih Simpan ke GitHub.</p><section><h2>Akses publikasi</h2><p>Gunakan token GitHub milik pengelola dengan izin <b>Contents: Read and write</b> khusus repository <b>sttyowanabagasasi/official</b>. Token hanya berada di memori halaman dan dikirim ke API GitHub; tidak disimpan di repository atau browser storage.</p><details><summary>Cara mendapatkan token</summary><p>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained personal access token</a>, pilih pemilik repository, akses hanya repository official, dan izin Contents Read and write. Tetapkan masa berlaku singkat. Jangan bagikan token kepada siapa pun.</p></details><label for="token">Token GitHub</label><input id="token" type="password" autocomplete="off" spellcheck="false"><div class="actions"><button id="connect">Hubungkan GitHub</button><button id="logout" class="secondary">Putuskan akses</button></div><p id="status" role="status" aria-live="polite">Anda dapat mengedit dan melihat pratinjau tanpa token.</p></section><nav><a href="#typography-admin">Pengaturan Penulisan</a><a href="#home">Beranda</a><a href="#profile">Profil</a><a href="#social">Media sosial</a><a href="#activities">Kegiatan</a><a href="#forum-admin">Forum Kesenian</a><a href="#gallery-admin">Dokumentasi</a><a href="#location">Lokasi</a><a href="#contact-admin">Narahubung</a></nav>
+</style></head><body><header><div><strong>YOWANA BAGASASI</strong><br><small>Website Management</small></div><a href="../">Lihat website ↗</a></header><main><h1>Dashboard Admin</h1><p class="muted">Kelola isi website tanpa mengubah kode. Perubahan baru dipublikasikan setelah Anda memilih Simpan ke GitHub.</p><section><h2>Akses publikasi</h2><p>Gunakan token GitHub milik pengelola dengan izin <b>Contents: Read and write</b> khusus repository <b>sttyowanabagasasi/official</b>. Token hanya berada di memori halaman dan dikirim ke API GitHub; tidak disimpan di repository atau browser storage.</p><details><summary>Cara mendapatkan token</summary><p>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained personal access token</a>, pilih pemilik repository, akses hanya repository official, dan izin Contents Read and write. Tetapkan masa berlaku singkat. Jangan bagikan token kepada siapa pun.</p></details><label for="token">Token GitHub</label><input id="token" type="password" autocomplete="off" spellcheck="false"><div class="actions"><button id="connect">Hubungkan GitHub</button><button id="logout" class="secondary">Putuskan akses</button></div><p id="status" role="status" aria-live="polite">Anda dapat mengedit dan melihat pratinjau tanpa token.</p></section><nav><a href="#seo-admin">Google &amp; SEO</a><a href="#typography-admin">Pengaturan Penulisan</a><a href="#home">Beranda</a><a href="#profile">Profil</a><a href="#social">Media sosial</a><a href="#activities">Kegiatan</a><a href="#forum-admin">Forum Kesenian</a><a href="#gallery-admin">Dokumentasi</a><a href="#location">Lokasi</a><a href="#contact-admin">Narahubung</a></nav>
+
+<section id="seo-admin">
+  <h2>Publikasi Google &amp; SEO</h2>
+  <p class="muted">Atur judul dan deskripsi hasil pencarian, serta kode verifikasi Google Search Console. Google dapat memilih cuplikan yang berbeda sesuai pencarian pengguna.</p>
+  <label for="seo-title">Judul halaman (SEO)</label><input id="seo-title" type="text" maxlength="160" autocomplete="off">
+  <label for="seo-description">Deskripsi halaman (SEO)</label><textarea id="seo-description" maxlength="500"></textarea>
+  <label for="seo-google-verification">Kode verifikasi Google Search Console (opsional)</label><input id="seo-google-verification" type="text" maxlength="256" spellcheck="false" autocomplete="off" placeholder="Isi nilai content dari Tag HTML Google">
+  <p class="muted">Buka Google Search Console, pilih properti Awalan URL, lalu metode Tag HTML. Salin hanya kode di dalam atribut content. Jangan masukkan password atau token akses GitHub di kolom ini. Setelah menyimpan ke GitHub dan deployment berhasil, kembali ke Search Console untuk Verifikasi. Pertahankan kode setelah verifikasi.</p>
+  <div class="actions"><a class="btn secondary" href="https://search.google.com/search-console/" target="_blank" rel="noopener">Google Search Console</a><a class="btn secondary" href="https://www.bing.com/webmasters/" target="_blank" rel="noopener">Bing Webmaster Tools</a><a class="btn secondary" href="../sitemap.xml" target="_blank" rel="noopener">Buka sitemap.xml</a></div>
+  <p class="muted">Awalan URL: https://sttyowanabagasasi.github.io/official/<br>Sitemap: https://sttyowanabagasasi.github.io/official/sitemap.xml</p>
+</section>
 <section id="typography-admin">
   <h2>Pengaturan Penulisan &amp; Tipografi</h2>
   <p class="muted">Atur seluruh website, satu bagian, atau teks tertentu. Kolom kosong berarti memakai desain asli atau pengaturan dari lingkup yang lebih umum. Perubahan tidak diterapkan ke website sampai disimpan ke GitHub.</p>
@@ -387,7 +398,7 @@ $("typ-preview").onclick=()=>{
 };
 
 function syncControls(){
-  for(const el of document.querySelectorAll("#editor input,#editor textarea,#editor button,#doc-list input,#doc-list textarea,#doc-list button,#typography-admin input,#typography-admin select,#typography-admin button,#preview-device,#add-doc,#token,#connect,#logout"))el.disabled=busy||el.dataset.full==="true";
+  for(const el of document.querySelectorAll("#editor input,#editor textarea,#editor button,#doc-list input,#doc-list textarea,#doc-list button,#seo-admin input,#seo-admin textarea,#typography-admin input,#typography-admin select,#typography-admin button,#preview-device,#add-doc,#token,#connect,#logout"))el.disabled=busy||el.dataset.full==="true";
   $("preview").disabled=busy||!source;
   $("publish").disabled=busy||!token||!sha;
 }
@@ -535,7 +546,37 @@ async function uploadDocs(){
   }
 }
 function status(s){$("status").textContent=s}
-function load(html){source=html;doc=new DOMParser().parseFromString(html,"text/html");readTypography();$("editor").replaceChildren();fields.length=0;for(const [id,title,items] of groups){const section=document.createElement("section");section.id=id;const heading=document.createElement("h2");heading.textContent=title;section.append(heading);for(const [label,selector,attr] of items){const node=doc.querySelector(selector);if(!node)continue;const el=document.createElement(attr?"input":"textarea");if(attr)el.type="url";el.id="field-"+fields.length;const l=document.createElement("label");l.htmlFor=el.id;l.textContent=label;el.value=attr?(node.getAttribute(attr)||""):node.innerText||node.textContent; if(selector===".hero h1"||selector===".address")el.value=Array.from(node.childNodes).map(n=>n.nodeName==="BR"?"\n":n.textContent).join("");section.append(l,el);fields.push({el,selector,attr,original:el.value});if(!attr){section.append(formatButton(fieldTargetKey(selector)));el.addEventListener("input",refreshTypographySample);}}$("editor").append(section);}readDocs();renderTypographyControls();}
+
+function readSEO(){
+  $("seo-title").value=doc.title||"";
+  $("seo-description").value=doc.querySelector('meta[name="description"]')?.getAttribute("content")||"";
+  $("seo-google-verification").value=doc.querySelector('meta[name="google-site-verification"]')?.getAttribute("content")||"";
+}
+function validateSEO(){
+  const title=$("seo-title").value.trim(),description=$("seo-description").value.trim(),code=$("seo-google-verification").value.trim();
+  if(!title||title.length>160)throw Error("Judul SEO wajib diisi (maksimal 160 karakter).");
+  if(!description||description.length>500)throw Error("Deskripsi SEO wajib diisi (maksimal 500 karakter).");
+  if(code&&!/^[A-Za-z0-9_-]{8,256}$/.test(code))throw Error("Masukkan hanya kode di dalam atribut content pada Tag HTML Google.");
+  return {title,description,code};
+}
+function applySEO(next){
+  const {title,description,code}=validateSEO();
+  next.title=title;
+  const setMeta=(attribute,key,value)=>{
+    let el=next.head.querySelector('meta['+attribute+'="'+key+'"]');
+    if(!el){el=next.createElement("meta");el.setAttribute(attribute,key);next.head.append(el);}
+    el.setAttribute("content",value);
+  };
+  setMeta("name","description",description);
+  setMeta("property","og:title",title);
+  setMeta("property","og:description",description);
+  setMeta("name","twitter:title",title);
+  setMeta("name","twitter:description",description);
+  if(code)setMeta("name","google-site-verification",code);
+  else next.head.querySelector('meta[name="google-site-verification"]')?.remove();
+}
+
+function load(html){source=html;doc=new DOMParser().parseFromString(html,"text/html");readSEO();readTypography();$("editor").replaceChildren();fields.length=0;for(const [id,title,items] of groups){const section=document.createElement("section");section.id=id;const heading=document.createElement("h2");heading.textContent=title;section.append(heading);for(const [label,selector,attr] of items){const node=doc.querySelector(selector);if(!node)continue;const el=document.createElement(attr?"input":"textarea");if(attr)el.type="url";el.id="field-"+fields.length;const l=document.createElement("label");l.htmlFor=el.id;l.textContent=label;el.value=attr?(node.getAttribute(attr)||""):node.innerText||node.textContent; if(selector===".hero h1"||selector===".address")el.value=Array.from(node.childNodes).map(n=>n.nodeName==="BR"?"\n":n.textContent).join("");section.append(l,el);fields.push({el,selector,attr,original:el.value});if(!attr){section.append(formatButton(fieldTargetKey(selector)));el.addEventListener("input",refreshTypographySample);}}$("editor").append(section);}readDocs();renderTypographyControls();}
 function setForumLink(node,value){
   const raw=value.trim(),instagram=node.id==="forum-instagram";
   const handle=node.querySelector(".forum-handle"),action=node.querySelector(".forum-action");
@@ -562,7 +603,7 @@ for(const contact of next.querySelectorAll(".footer-contact-card")){
   if(!/^628\d{7,11}$/.test(digits))throw Error("Masukkan nomor WhatsApp Indonesia yang valid (08... atau +628...).");
   contact.setAttribute("href","https://wa.me/"+digits);
 }
-makeGallery(next,preview);applyTypography(next);if(preview){for(const node of next.querySelectorAll("#gallery-grid img,#gallery-grid a,.brand-mark img,.hero-seal img")){const attr=node.tagName==="IMG"?"src":"href";const value=node.getAttribute(attr);if(value&&value.startsWith("images/"))node.setAttribute(attr,new URL("../"+value,location.href).href);}}return "<!DOCTYPE html>\n"+next.documentElement.outerHTML}
+makeGallery(next,preview);applyTypography(next);applySEO(next);if(preview){for(const node of next.querySelectorAll("#gallery-grid img,#gallery-grid a,.brand-mark img,.hero-seal img")){const attr=node.tagName==="IMG"?"src":"href";const value=node.getAttribute(attr);if(value&&value.startsWith("images/"))node.setAttribute(attr,new URL("../"+value,location.href).href);}}return "<!DOCTYPE html>\n"+next.documentElement.outerHTML}
 async function request(path,options={}){const res=await fetch(api+path,{...options,headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,...options.headers}});const data=await res.json();if(!res.ok)throw Error(data.message||"GitHub HTTP "+res.status);return data}
 function decode(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)))}
 function encode(s){const bytes=new TextEncoder().encode(s);let raw="";for(const b of bytes)raw+=String.fromCharCode(b);return btoa(raw)}
@@ -585,7 +626,7 @@ $("publish").onclick=async()=>{
   if(!confirm("Publikasikan perubahan ke website resmi?"))return;
   busy=true;syncControls();
   try{
-    validateDocs();cleanTypography();status("Mengunggah foto dan menyimpan perubahan...");
+    validateDocs();cleanTypography();validateSEO();status("Mengunggah foto dan menyimpan perubahan...");
     await uploadDocs();const html=build();
     const data=await request("/contents/index.html",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Update website via admin dashboard",content:encode(html),sha,branch:"main"})});
     sha=data.content.sha;load(html);
