@@ -16,22 +16,19 @@ Website profil resmi STT Yowana Bagasasi Bekasi dengan tampilan Elegant Balinese
 ## Publikasi gratis dengan GitHub Pages
 Repository: https://github.com/sttyowanabagasasi/official
 
-1. Buka repository di atas.
-2. Pilih **Settings**.
-3. Pada menu kiri, pilih **Pages**.
-4. Di bagian **Build and deployment**, pilih **Deploy from a branch**.
-5. Pilih branch **main** dan folder **/(root)**.
-6. Klik **Save**.
-7. Tunggu proses build selesai. Alamat website yang diharapkan:
-   https://sttyowanabagasasi.github.io/official/
+1. Buka **Settings** pada repository.
+2. Pilih **Pages** pada menu kiri.
+3. Di bagian **Build and deployment**, pastikan **Source** adalah **GitHub Actions**.
+4. Setiap perubahan pada branch `main` akan memicu workflow publikasi secara otomatis.
+5. Setelah workflow berhasil, website dapat dibuka di: https://sttyowanabagasasi.github.io/official/
 
 ## Cara mengedit website
-1. Buka repository: https://github.com/sttyowanabagasasi/official
+1. Buka https://github.com/sttyowanabagasasi/official
 2. Klik file `index.html` untuk mengubah teks dan tautan.
 3. Klik file `style.css` untuk mengubah warna, ukuran, dan tata letak.
 4. Klik file `script.js` untuk mengubah interaksi menu.
 5. Klik ikon pensil, lakukan perubahan, lalu pilih **Commit changes**.
-6. GitHub Pages akan menerbitkan pembaruan setelah proses build selesai.
+6. GitHub Actions akan menerbitkan pembaruan setelah proses build selesai.
 
 ## Menambahkan dokumentasi foto
 1. Unggah foto kegiatan ke folder `images/`.
