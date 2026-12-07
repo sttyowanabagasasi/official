@@ -39,3 +39,5 @@ Repository: https://github.com/sttyowanabagasasi/official
 
 ## Catatan konten
 Informasi profil, visi, tautan media sosial, dan alamat telah dimasukkan berdasarkan data yang diberikan. Bagian dokumentasi masih berupa placeholder dan perlu diganti dengan foto kegiatan aktual organisasi. Periksa kembali alamat dan detail organisasi sebelum publikasi resmi.
+
+Status: konfigurasi GitHub Pages telah dikonfirmasi oleh pemilik repository; commit ini memicu ulang proses deployment.
