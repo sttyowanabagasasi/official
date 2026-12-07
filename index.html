@@ -44,6 +44,25 @@
 .doc-photo-count{display:block;font-size:12px;font-weight:700;color:#87632d;margin:0 0 7px}
 .doc-card a:focus-visible{outline:3px solid #bd9656;outline-offset:-3px}
 .doc-info p:empty{display:none}
+
+.forum{background:#f5eee3}
+.forum .forum-description{max-width:440px;line-height:1.65}
+.forum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.forum-link{display:flex;flex-direction:column;align-items:flex-start;min-height:185px;padding:24px;background:#fffdf8;color:var(--wine);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.forum-link[href]:hover{transform:translateY(-4px);box-shadow:0 12px 28px #25101622}
+.forum-link[href]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.forum-platform{font-size:13px;color:var(--muted)}
+.forum-handle{font-size:19px;overflow-wrap:anywhere}
+.forum-action{font-size:13px;font-weight:700;margin-top:auto;padding-top:15px;color:#855c28}
+.forum-link:not([href]) .forum-action,.forum-link:not([href]) .forum-handle{color:var(--muted)}
+.forum-link:not([href]){cursor:default}
+@media(min-width:801px) and (max-width:1000px){
+  .site-header{min-height:72px;padding:12px 5%}
+  .menu-toggle{display:block}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fffdf8;padding:12px 5% 20px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+  .nav.open{display:flex}.nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.nav .nav-cta{border:0}
+}
+@media(max-width:540px){.forum-grid{grid-template-columns:1fr;gap:12px}.forum-link{min-height:0;padding:18px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center}.forum-link .social-icon{grid-row:1/4;margin:0}.forum-platform,.forum-handle,.forum-action{grid-column:2}.forum-action{padding-top:5px}}
 </style>
 </head>
 <body>
@@ -57,7 +76,7 @@
     <button class="menu-toggle" aria-label="Buka menu" aria-controls="main-nav" aria-expanded="false">☰</button>
     <nav class="nav" id="main-nav" aria-label="Navigasi utama">
       <a href="#profil">Profil</a><a href="#media">Media Sosial</a><a href="#kegiatan">Kegiatan</a>
-      <a href="#dokumentasi">Dokumentasi</a><a class="nav-cta" href="#lokasi">Lokasi Kami</a>
+      <a href="#forum-kesenian">Kesenian</a><a href="#dokumentasi">Dokumentasi</a><a class="nav-cta" href="#lokasi">Lokasi Kami</a>
     </nav>
   </header>
 
@@ -120,15 +139,38 @@
       
     </section>
 
+
+    <section class="section forum" id="forum-kesenian">
+      <div class="section-label">04 / SENI DAN BUDAYA</div>
+      <div class="section-heading">
+        <div><p class="overline">Berkarya dan melestarikan</p><h2>Forum Kesenian <em>Kami</em></h2></div>
+        <p class="heading-note forum-description">Ruang bagi generasi muda untuk mengekspresikan kreativitas, mengembangkan seni, dan melestarikan warisan budaya. Ikuti perjalanan kesenian kami melalui media sosial.</p>
+      </div>
+      <div class="forum-grid">
+        <a id="forum-instagram" class="forum-link" target="_blank" rel="noopener" aria-disabled="true">
+          <span class="social-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></span>
+          <span class="forum-platform">Instagram</span>
+          <strong class="forum-handle">Tautan belum tersedia</strong>
+          <span class="forum-action">Akun belum ditautkan</span>
+        </a>
+        <a id="forum-tiktok" class="forum-link" target="_blank" rel="noopener" aria-disabled="true">
+          <span class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3h3c.3 2.6 1.7 4.2 4 4.6v3a8 8 0 0 1-4-1.3V16a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3z"></path></svg></span>
+          <span class="forum-platform">TikTok</span>
+          <strong class="forum-handle">Tautan belum tersedia</strong>
+          <span class="forum-action">Akun belum ditautkan</span>
+        </a>
+      </div>
+    </section>
+
     <section class="gallery section" id="dokumentasi">
-      <div class="section-label light">04 / JEJAK KEBERSAMAAN</div>
+      <div class="section-label light">05 / JEJAK KEBERSAMAAN</div>
       <div class="section-heading"><div><p class="overline">Momen yang bermakna</p><h2>Dokumentasi <em>kegiatan.</em></h2></div><p class="heading-note">Setiap langkah menyimpan cerita.<br>Ikuti momen kebersamaan kami.</p></div>
       <div class="gallery-grid" id="gallery-grid"><article class="doc-card"><a href="images/documentation/b3104d14-1aae-4905-a525-a50287f941d0.jpg" target="_blank" rel="noopener"><img class="doc-cover" src="images/documentation/b3104d14-1aae-4905-a525-a50287f941d0.jpg" alt="Acara Kepemudaan" loading="lazy"></a><div class="doc-info"><time datetime="2026-11-21">21 November 2026</time><h3>Acara Kepemudaan</h3><p></p></div></article><article class="doc-card"><a href="images/documentation/7f035dad-3b38-40df-b215-eb5bfc7b3c43.jpg" target="_blank" rel="noopener"><img class="doc-cover" src="images/documentation/7f035dad-3b38-40df-b215-eb5bfc7b3c43.jpg" alt="Pujawali Ke-63 Pura Agung Tirta Bhuana" loading="lazy"></a><div class="doc-info"><time datetime="2026-11-14">14 November 2026</time><h3>Pujawali Ke-63 Pura Agung Tirta Bhuana</h3><p></p></div></article><article class="doc-card"><a href="images/documentation/5fa95f68-a3dc-420f-93e6-dc4eac868168.jpg" target="_blank" rel="noopener"><img class="doc-cover" src="images/documentation/5fa95f68-a3dc-420f-93e6-dc4eac868168.jpg" alt="Acara Keagamaan" loading="lazy"></a><div class="doc-info"><time datetime="2026-10-31">31 Oktober 2026</time><h3>Acara Keagamaan</h3><p></p></div></article><article class="doc-card"><a href="images/documentation/f1ee95a9-55b3-4af8-9a3d-93d8dfd52a28.jpg" target="_blank" rel="noopener"><img class="doc-cover" src="images/documentation/f1ee95a9-55b3-4af8-9a3d-93d8dfd52a28.jpg" alt="Ngayah " loading="lazy"></a><div class="doc-info"><time datetime="2026-10-25">25 Oktober 2026</time><h3>Ngayah </h3><p></p></div></article><article class="doc-card"><a href="images/documentation/89ddb477-dcbf-4c13-b0c2-efd085b7211e.jpg" target="_blank" rel="noopener"><img class="doc-cover" src="images/documentation/89ddb477-dcbf-4c13-b0c2-efd085b7211e.jpg" alt="Sosialisasi &amp; Seminar" loading="lazy"></a><div class="doc-info"><time datetime="2026-10-11">11 Oktober 2026</time><h3>Sosialisasi &amp; Seminar</h3><p></p></div></article><article class="doc-card"><a href="images/documentation/c4797d5b-6e71-4f0b-8107-ce130a2c07a9.jpg" target="_blank" rel="noopener"><img class="doc-cover" src="images/documentation/c4797d5b-6e71-4f0b-8107-ce130a2c07a9.jpg" alt="Margarana Cup 2026" loading="lazy"></a><div class="doc-info"><time datetime="2026-08-29">29 Agustus 2026</time><h3>Margarana Cup 2026</h3><p></p></div></article><article class="doc-card"><a href="images/documentation/9f8bc300-6789-496f-be06-4aafdf52534f.jpg" target="_blank" rel="noopener"><img class="doc-cover" src="images/documentation/9f8bc300-6789-496f-be06-4aafdf52534f.jpg" alt="Pengerupukan/Ogoh-ogoh" loading="lazy"></a><div class="doc-info"><time datetime="2026-03-18">18 Maret 2026</time><h3>Pengerupukan/Ogoh-ogoh</h3><p></p></div></article></div>
       <div class="gallery-empty"><span aria-hidden="true">✧</span><div><h3>Jejak cerita Yowana</h3><p>Dokumentasi kegiatan akan hadir di sini. Sementara itu, ikuti kabar terbaru melalui Instagram resmi kami.</p></div><a class="button button-gold" href="https://www.instagram.com/sttyb.patb/" target="_blank" rel="noopener">Lihat dokumentasi ↗</a></div>
     </section>
 
     <section class="location section" id="lokasi">
-      <div class="section-label">05 / KUNJUNGI KAMI</div>
+      <div class="section-label">06 / KUNJUNGI KAMI</div>
       <div class="location-grid">
         <div><p class="overline">Tempat bernaung &amp; mengabdi</p><h2>Ruang bertemu,<br>ruang <em>mengabdi.</em></h2>
           <p class="location-name">Pura Agung Tirta Bhuana Bekasi</p>
@@ -144,6 +186,6 @@
     <div class="footer-top"><div class="brand footer-brand"><span class="brand-mark">ॐ</span><span><b>YOWANA BAGASASI</b><small>SEKEHA TERUNA TERUNI · BEKASI</small></span></div><p>Ngayah dengan tulus.<br>Berkarya dengan semangat.<br>Melestarikan budaya bersama.</p><a href="#beranda" class="back-top">Kembali ke atas ↑</a></div>
     <div class="footer-bottom"><span>© <span id="year"></span> STT Yowana Bagasasi Bekasi</span><span>Om Santih, Santih, Santih Om</span></div>
   </footer>
-  <script src="script.js?v=20261207-4"></script>
+  <script src="script.js?v=20261207-5"></script>
 
 </body></html>

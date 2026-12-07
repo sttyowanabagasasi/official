@@ -22,5 +22,5 @@ if (menuButton && nav) {
   const closeMenu = () => { nav.classList.remove("open"); menuButton.setAttribute("aria-expanded","false"); menuButton.setAttribute("aria-label","Buka menu"); };
   document.addEventListener("keydown", event => { if(event.key === "Escape" && nav.classList.contains("open")) { closeMenu(); menuButton.focus(); } });
   document.addEventListener("click", event => { if(!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu(); });
-  window.matchMedia("(max-width: 800px)").addEventListener("change", closeMenu);
+  window.matchMedia("(max-width: 1000px)").addEventListener("change", closeMenu);
 }
