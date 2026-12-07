@@ -1,41 +1,44 @@
-# Website STT Yowana Bagasasi
+# Website STT Yowana Bagasasi Bekasi
 
-Website statis responsif dengan tema Elegant Balinese. File dapat diedit menggunakan VS Code, Notepad++, atau editor teks lainnya.
+Website profil resmi STT Yowana Bagasasi Bekasi dengan tampilan Elegant Balinese Modern Luxury, warna maroon dan gold, serta desain responsif untuk ponsel dan desktop.
 
-## Isi folder
-- `index.html` — konten dan struktur website
-- `style.css` — warna, tipografi, layout, dan responsivitas
-- `script.js` — menu mobile dan panduan mengubah galeri
-- `images/` — tempat menyimpan foto dokumentasi organisasi
+## File website
+- `index.html` — isi halaman, profil, visi-misi, sosial media, kegiatan, dokumentasi, dan lokasi.
+- `style.css` — desain, warna, tipografi, dan tampilan responsif.
+- `script.js` — menu navigasi mobile dan tahun otomatis.
+- `images/` — tempat menyimpan foto dokumentasi asli organisasi.
 
-## Preview lokal
-Klik dua kali `index.html` untuk membukanya di browser.
-
-## Publikasi gratis dengan GitHub Pages
-1. Buat/login akun di https://github.com
-2. Buat repository baru bernama `yowana-bagasi` dan pilih Public.
-3. Upload seluruh isi folder ini (index.html, style.css, script.js, dan folder images).
-4. Buka **Settings → Pages** pada repository.
-5. Pada **Build and deployment**, pilih **Deploy from a branch**.
-6. Pilih branch `main`, folder `/ (root)`, lalu klik **Save**.
-7. Tunggu proses publikasi selesai. Alamat website akan berbentuk:
-   `https://USERNAME.github.io/yowana-bagasi/`
-   Ganti USERNAME dengan username GitHub milik pengurus.
-
-## Cara mengedit setelah online
-1. Masuk ke repository GitHub.
-2. Buka file `index.html` untuk mengubah tulisan, agenda, dan tautan.
-3. Buka `style.css` untuk mengubah tampilan.
-4. Klik ikon pensil (Edit), lakukan perubahan, lalu **Commit changes**.
-5. GitHub Pages akan menerbitkan pembaruan otomatis setelah beberapa saat.
-
-## Data yang sudah dimasukkan
+## Tautan resmi
 - Instagram: https://www.instagram.com/sttyb.patb/
 - TikTok: https://www.tiktok.com/@sttyb.patb
 - YouTube: https://youtube.com/@sttyowanabagasi
-- Profil dan visi sesuai data yang diberikan.
-- Alamat Pura Agung Tirta Bhuana Bekasi dan Google Maps.
 
-## Catatan
-Kegiatan aktual dan dokumentasi foto belum diberikan, jadi bagian tersebut menggunakan kategori kegiatan dan placeholder galeri. Ganti dengan foto dan detail kegiatan asli organisasi.
-GitHub Pages menyediakan subdomain gratis `github.io`; domain khusus seperti `.com` atau `.or.id` memerlukan pendaftaran terpisah.
+## Publikasi gratis dengan GitHub Pages
+Repository: https://github.com/sttyowanabagasasi/official
+
+1. Buka repository di atas.
+2. Pilih **Settings**.
+3. Pada menu kiri, pilih **Pages**.
+4. Di bagian **Build and deployment**, pilih **Deploy from a branch**.
+5. Pilih branch **main** dan folder **/(root)**.
+6. Klik **Save**.
+7. Tunggu proses build selesai. Alamat website yang diharapkan:
+   https://sttyowanabagasasi.github.io/official/
+
+## Cara mengedit website
+1. Buka repository: https://github.com/sttyowanabagasasi/official
+2. Klik file `index.html` untuk mengubah teks dan tautan.
+3. Klik file `style.css` untuk mengubah warna, ukuran, dan tata letak.
+4. Klik file `script.js` untuk mengubah interaksi menu.
+5. Klik ikon pensil, lakukan perubahan, lalu pilih **Commit changes**.
+6. GitHub Pages akan menerbitkan pembaruan setelah proses build selesai.
+
+## Menambahkan dokumentasi foto
+1. Unggah foto kegiatan ke folder `images/`.
+2. Buka `index.html` dan cari bagian `gallery-grid`.
+3. Ganti placeholder galeri dengan elemen gambar, misalnya:
+   `<figure><img src="images/nama-foto.jpg" alt="Dokumentasi kegiatan"><figcaption>Nama kegiatan · Tahun</figcaption></figure>`
+4. Gunakan foto milik organisasi dan pastikan seluruh anggota yang tampak telah menyetujui publikasinya.
+
+## Catatan konten
+Informasi profil, visi, tautan media sosial, dan alamat telah dimasukkan berdasarkan data yang diberikan. Bagian dokumentasi masih berupa placeholder dan perlu diganti dengan foto kegiatan aktual organisasi. Periksa kembali alamat dan detail organisasi sebelum publikasi resmi.
