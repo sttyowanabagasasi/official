@@ -1,6 +1,15 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin | Yowana Bagasasi</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f8f5ef;color:#292323;font:15px/1.6 system-ui,sans-serif}header{background:#421923;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}header a{color:#efd4a6}main{max-width:1000px;margin:32px auto;padding:0 20px}h1,h2{line-height:1.2}h1{font-size:30px}h2{font-size:19px;color:#421923}section{background:white;border:1px solid #e4dbcf;border-radius:12px;padding:24px;margin:16px 0}label{display:block;font-weight:600;margin:12px 0 4px}input,textarea{width:100%;border:1px solid #bdb3ab;border-radius:6px;padding:10px;font:inherit;background:white}textarea{min-height:95px;resize:vertical}button,.btn{display:inline-block;border:0;border-radius:6px;background:#421923;color:white;padding:12px 18px;font:600 14px system-ui;cursor:pointer;text-decoration:none}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#eee5d8;color:#421923}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.muted{color:#675b57}#status{white-space:pre-wrap}iframe{width:100%;height:650px;border:1px solid #ddd;border-radius:8px}details{margin:12px 0}summary{cursor:pointer;font-weight:600}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#421923}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #bd9656;outline-offset:2px}
- .doc-row{border:1px solid #e4dbcf;border-radius:10px;padding:18px;margin:12px 0;background:#fffcf7}.doc-row img{display:block;width:180px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin:12px 0}.doc-row .remove{background:#f8e4e4;color:#862b36}.doc-row textarea{min-height:70px} </style></head><body><header><div><strong>YOWANA BAGASASI</strong><br><small>Website Management</small></div><a href="../">Lihat website ↗</a></header><main><h1>Dashboard Admin</h1><p class="muted">Kelola isi website tanpa mengubah kode. Perubahan baru dipublikasikan setelah Anda memilih Simpan ke GitHub.</p><section><h2>Akses publikasi</h2><p>Gunakan token GitHub milik pengelola dengan izin <b>Contents: Read and write</b> khusus repository <b>sttyowanabagasasi/official</b>. Token hanya berada di memori halaman dan dikirim ke API GitHub; tidak disimpan di repository atau browser storage.</p><details><summary>Cara mendapatkan token</summary><p>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained personal access token</a>, pilih pemilik repository, akses hanya repository official, dan izin Contents Read and write. Tetapkan masa berlaku singkat. Jangan bagikan token kepada siapa pun.</p></details><label for="token">Token GitHub</label><input id="token" type="password" autocomplete="off" spellcheck="false"><div class="actions"><button id="connect">Hubungkan GitHub</button><button id="logout" class="secondary">Putuskan akses</button></div><p id="status" role="status" aria-live="polite">Anda dapat mengedit dan melihat pratinjau tanpa token.</p></section><nav><a href="#home">Beranda</a><a href="#profile">Profil</a><a href="#social">Media sosial</a><a href="#activities">Kegiatan</a><a href="#gallery-admin">Dokumentasi</a><a href="#location">Lokasi</a></nav><form id="editor"></form><section id="gallery-admin"><h2>Galeri dokumentasi kegiatan</h2><p class="muted">Tambahkan satu kartu per foto kegiatan. Foto akan dikompresi menjadi JPEG (maksimal 1200 piksel). Gunakan tombol Simpan ke GitHub untuk menerbitkan perubahan.</p><div id="doc-list"></div><button type="button" id="add-doc" class="secondary">+ Tambah dokumentasi</button></section><section><h2>Publikasi</h2><div class="actions"><button id="preview" class="secondary">Pratinjau perubahan</button><button id="publish" disabled>Simpan ke GitHub</button></div><p class="muted">GitHub Pages akan menjalankan deployment otomatis setelah commit berhasil.</p><iframe id="frame" title="Pratinjau website" sandbox hidden></iframe></section></main><script>
+ .doc-row{border:1px solid #e4dbcf;border-radius:10px;padding:18px;margin:12px 0;background:#fffcf7}.doc-row img{display:block;width:180px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin:12px 0}.doc-row .remove{background:#f8e4e4;color:#862b36}.doc-row textarea{min-height:70px} 
+.photo-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.photo-slot{min-width:0;padding:10px;border:1px solid #e4dbcf;border-radius:8px;background:white}
+.photo-slot img{width:100%;max-width:none;margin:8px 0;aspect-ratio:4/3}
+.photo-slot input{font-size:12px;padding:6px;min-width:0}
+.photo-slot .actions{margin-top:10px;gap:6px}
+.photo-slot button{padding:8px 10px;font-size:12px}
+.photo-count{font-size:13px;font-weight:600;color:#421923}
+@media(max-width:420px){.photo-list{grid-template-columns:1fr}}
+</style></head><body><header><div><strong>YOWANA BAGASASI</strong><br><small>Website Management</small></div><a href="../">Lihat website ↗</a></header><main><h1>Dashboard Admin</h1><p class="muted">Kelola isi website tanpa mengubah kode. Perubahan baru dipublikasikan setelah Anda memilih Simpan ke GitHub.</p><section><h2>Akses publikasi</h2><p>Gunakan token GitHub milik pengelola dengan izin <b>Contents: Read and write</b> khusus repository <b>sttyowanabagasasi/official</b>. Token hanya berada di memori halaman dan dikirim ke API GitHub; tidak disimpan di repository atau browser storage.</p><details><summary>Cara mendapatkan token</summary><p>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained personal access token</a>, pilih pemilik repository, akses hanya repository official, dan izin Contents Read and write. Tetapkan masa berlaku singkat. Jangan bagikan token kepada siapa pun.</p></details><label for="token">Token GitHub</label><input id="token" type="password" autocomplete="off" spellcheck="false"><div class="actions"><button id="connect">Hubungkan GitHub</button><button id="logout" class="secondary">Putuskan akses</button></div><p id="status" role="status" aria-live="polite">Anda dapat mengedit dan melihat pratinjau tanpa token.</p></section><nav><a href="#home">Beranda</a><a href="#profile">Profil</a><a href="#social">Media sosial</a><a href="#activities">Kegiatan</a><a href="#gallery-admin">Dokumentasi</a><a href="#location">Lokasi</a></nav><form id="editor"></form><section id="gallery-admin"><h2>Galeri dokumentasi kegiatan</h2><p class="muted">Tambahkan satu kartu per kegiatan dengan 1–5 foto. Foto pertama menjadi sampul; foto lainnya tampil sebagai galeri. Pilih beberapa foto sekaligus atau tambahkan secara bertahap. Foto dikompresi menjadi JPEG (maksimal 1200 piksel). Gunakan tombol Simpan ke GitHub untuk menerbitkan perubahan.</p><div id="doc-list"></div><button type="button" id="add-doc" class="secondary">+ Tambah dokumentasi</button></section><section><h2>Publikasi</h2><div class="actions"><button id="preview" class="secondary">Pratinjau perubahan</button><button id="publish" disabled>Simpan ke GitHub</button></div><p class="muted">GitHub Pages akan menjalankan deployment otomatis setelah commit berhasil.</p><iframe id="frame" title="Pratinjau website" sandbox hidden></iframe></section></main><script>
 "use strict";
 const api="https://api.github.com/repos/sttyowanabagasasi/official", $=id=>document.getElementById(id);
 let source="",sha="",token="",doc=null;
@@ -11,21 +20,184 @@ const groups=[
 ["activities","Kegiatan",Array.from({length:4},(_,i)=>[["Judul kegiatan "+(i+1),".activity-card:nth-child("+(i+1)+") h3"],["Deskripsi kegiatan "+(i+1),".activity-card:nth-child("+(i+1)+") p"]]).flat()],
 ["location","Dokumentasi dan lokasi",[["Judul dokumentasi",".gallery-empty h3"],["Deskripsi dokumentasi",".gallery-empty p"],["Nama lokasi",".location-name"],["Alamat",".address"],["URL Google Maps",".location .button","href"]]]];
 const fields=[];
-let docs=[];
-function renderDocs(){const list=$("doc-list");list.replaceChildren();if(!docs.length){const p=document.createElement("p");p.textContent="Belum ada dokumentasi. Klik Tambah dokumentasi untuk memulai.";list.append(p);}docs.forEach((item,i)=>{const row=document.createElement("div");row.className="doc-row";const title=document.createElement("strong");title.textContent="Dokumentasi "+(i+1);row.append(title);for(const [key,label,type] of [["title","Nama kegiatan","text"],["date","Tanggal kegiatan","date"],["description","Deskripsi","textarea"]]){const l=document.createElement("label");l.textContent=label;const input=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")input.type=type;input.id="doc-"+i+"-"+key;l.htmlFor=input.id;input.value=item[key]||"";input.oninput=()=>item[key]=input.value;row.append(l,input);}const img=document.createElement("img");img.alt="Pratinjau foto";img.hidden=!item.src;if(item.src)img.src=item.src.startsWith("images/")?"../"+item.src:item.src;row.append(img);const l=document.createElement("label");l.textContent="Unggah / ganti foto";const input=document.createElement("input");input.id="photo-"+i;l.htmlFor=input.id;input.type="file";input.accept="image/jpeg,image/png,image/webp";input.onchange=async()=>{const file=input.files[0];if(!file)return;try{item.pending=true;$("publish").disabled=true;const bitmap=await createImageBitmap(file);const scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.82));if(!blob)throw Error("Foto gagal diproses.");item.upload=blob;if(item.objectURL)URL.revokeObjectURL(item.objectURL);item.objectURL=URL.createObjectURL(blob);img.src=item.objectURL;img.hidden=false;status("Foto siap dipublikasikan.");}catch(e){status("Foto gagal: "+e.message);}finally{item.pending=false;$("publish").disabled=!token||docs.some(d=>d.pending);}};row.append(l,input);const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="Hapus dokumentasi";remove.onclick=()=>{if(item.pending)return;if(confirm("Hapus kartu dokumentasi ini?")){if(item.objectURL)URL.revokeObjectURL(item.objectURL);docs.splice(i,1);renderDocs();}};const actions=document.createElement("div");actions.className="actions";actions.append(remove);row.append(actions);list.append(row);});}
-$("add-doc").onclick=()=>{if(docs.some(d=>d.pending))return;docs.push({title:"",date:"",description:"",src:""});renderDocs();};
-function readDocs(){for(const item of docs)if(item.objectURL)URL.revokeObjectURL(item.objectURL);docs=Array.from(doc.querySelectorAll("#gallery-grid .doc-card")).map(card=>({title:card.querySelector("h3")?.textContent||"",date:card.querySelector("time")?.getAttribute("datetime")||"",description:card.querySelector(".doc-info p")?.textContent||"",src:card.querySelector("img")?.getAttribute("src")||""}));renderDocs();}
-function makeGallery(next,preview){const grid=next.querySelector("#gallery-grid");if(!grid)throw Error("Galeri website tidak ditemukan.");grid.replaceChildren();const ordered=[...docs].sort((a,b)=>b.date.localeCompare(a.date));for(const item of ordered){if(item.pending)throw Error("Foto masih diproses.");if(!item.title.trim()||!item.date||(!item.src&&!item.upload))throw Error("Setiap dokumentasi wajib memiliki nama kegiatan, tanggal, dan foto.");const src=preview&&item.upload?item.objectURL:item.src;if(!src)throw Error("Foto belum diunggah.");const card=next.createElement("article");card.className="doc-card";const link=next.createElement("a");link.href=src;link.target="_blank";link.rel="noopener";const img=next.createElement("img");img.className="doc-cover";img.src=src;img.alt=item.title;img.loading="lazy";link.append(img);const info=next.createElement("div");info.className="doc-info";const date=next.createElement("time");date.dateTime=item.date;date.textContent=new Intl.DateTimeFormat("id-ID",{dateStyle:"long",timeZone:"UTC"}).format(new Date(item.date+"T00:00:00Z"));const title=next.createElement("h3");title.textContent=item.title;const p=next.createElement("p");p.textContent=item.description;info.append(date,title,p);card.append(link,info);grid.append(card);}}
-async function uploadDocs(){for(const item of docs){if(item.pending||!item.title.trim()||!item.date||(!item.src&&!item.upload))throw Error("Lengkapi nama, tanggal dan foto setiap dokumentasi.");}for(const item of docs){if(!item.upload)continue;const path="images/documentation/"+crypto.randomUUID()+".jpg";const bytes=new Uint8Array(await item.upload.arrayBuffer());let raw="";for(const b of bytes)raw+=String.fromCharCode(b);await request("/contents/"+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Upload documentation photo",content:btoa(raw),branch:"main"})});item.src=path;item.upload=null;}}
+const MAX_PHOTOS=5;
+let docs=[],busy=true;
+function syncControls(){
+  for(const el of document.querySelectorAll("#editor input,#editor textarea,#doc-list input,#doc-list button,#add-doc,#token,#connect,#logout"))el.disabled=busy||el.dataset.full==="true";
+  $("preview").disabled=busy||!source;
+  $("publish").disabled=busy||!token||!sha;
+}
+function releasePhoto(photo){if(photo.objectURL)URL.revokeObjectURL(photo.objectURL);}
+function photoPreview(photo){return photo.objectURL||(photo.src.startsWith("images/")?"../"+photo.src:photo.src);}
+async function compressPhoto(file){
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("Gunakan foto JPEG, PNG, atau WebP.");
+  const bitmap=await createImageBitmap(file);
+  try{
+    const scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw Error("Foto gagal diproses.");
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.82));
+    if(!blob)throw Error("Foto gagal diproses.");
+    return {src:"",upload:blob,objectURL:URL.createObjectURL(blob)};
+  }finally{bitmap.close();}
+}
+async function selectPhotos(item,fileList,replaceIndex=null){
+  if(busy)return;
+  const files=Array.from(fileList);
+  if(!files.length)return;
+  if(replaceIndex===null&&item.photos.length+files.length>MAX_PHOTOS){
+    status("Maksimal 5 foto per kegiatan. Anda masih dapat menambahkan "+(MAX_PHOTOS-item.photos.length)+" foto.");
+    renderDocs();return;
+  }
+  if(replaceIndex!==null&&files.length!==1){status("Pilih satu foto pengganti.");renderDocs();return;}
+  busy=true;syncControls();status("Memproses "+files.length+" foto...");
+  const prepared=[];
+  try{
+    for(const file of files)prepared.push(await compressPhoto(file));
+    if(replaceIndex===null)item.photos.push(...prepared);
+    else{releasePhoto(item.photos[replaceIndex]);item.photos[replaceIndex]=prepared[0];}
+    status("Foto siap dipublikasikan ("+item.photos.length+"/5).");
+  }catch(e){for(const photo of prepared)releasePhoto(photo);status("Foto gagal: "+e.message);}
+  finally{busy=false;renderDocs();}
+}
+function renderDocs(){
+  const list=$("doc-list");list.replaceChildren();
+  if(!docs.length){const p=document.createElement("p");p.textContent="Belum ada dokumentasi. Klik Tambah dokumentasi untuk memulai.";list.append(p);}
+  docs.forEach((item,i)=>{
+    const row=document.createElement("div");row.className="doc-row";
+    const title=document.createElement("strong");title.textContent="Dokumentasi "+(i+1);row.append(title);
+    for(const [key,label,type] of [["title","Nama kegiatan","text"],["date","Tanggal kegiatan","date"],["description","Deskripsi","textarea"]]){
+      const l=document.createElement("label");l.textContent=label;
+      const input=document.createElement(type==="textarea"?"textarea":"input");
+      if(type!=="textarea")input.type=type;
+      input.id="doc-"+i+"-"+key;l.htmlFor=input.id;input.value=item[key]||"";
+      input.oninput=()=>item[key]=input.value;row.append(l,input);
+    }
+    const count=document.createElement("p");count.className="photo-count";
+    count.textContent=item.photos.length+" / "+MAX_PHOTOS+" foto";row.append(count);
+    const photoList=document.createElement("div");photoList.className="photo-list";
+    item.photos.forEach((photo,j)=>{
+      const slot=document.createElement("div");slot.className="photo-slot";
+      const label=document.createElement("strong");label.textContent=j===0?"Foto 1 · Sampul":"Foto "+(j+1);
+      const img=document.createElement("img");img.alt="Pratinjau foto "+(j+1);img.src=photoPreview(photo);
+      const replaceLabel=document.createElement("label");replaceLabel.textContent="Ganti foto";
+      const replace=document.createElement("input");replace.type="file";replace.accept="image/jpeg,image/png,image/webp";
+      replace.id="replace-"+i+"-"+j;replaceLabel.htmlFor=replace.id;
+      replace.onchange=()=>selectPhotos(item,replace.files,j);
+      const actions=document.createElement("div");actions.className="actions";
+      if(j>0){
+        const cover=document.createElement("button");cover.type="button";cover.className="secondary";cover.textContent="Jadikan sampul";
+        cover.onclick=()=>{if(busy)return;item.photos.unshift(item.photos.splice(j,1)[0]);renderDocs();};actions.append(cover);
+      }
+      const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="Hapus foto";
+      remove.onclick=()=>{if(busy)return;releasePhoto(item.photos[j]);item.photos.splice(j,1);renderDocs();};
+      actions.append(remove);slot.append(label,img,replaceLabel,replace,actions);photoList.append(slot);
+    });
+    row.append(photoList);
+    const addLabel=document.createElement("label");
+    addLabel.textContent=item.photos.length>=MAX_PHOTOS?"Batas 5 foto tercapai":"Tambah foto (tersisa "+(MAX_PHOTOS-item.photos.length)+")";
+    const add=document.createElement("input");add.type="file";add.multiple=true;add.accept="image/jpeg,image/png,image/webp";
+    add.id="photos-"+i;addLabel.htmlFor=add.id;add.dataset.full=String(item.photos.length>=MAX_PHOTOS);
+    add.onchange=()=>selectPhotos(item,add.files);row.append(addLabel,add);
+    const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="Hapus dokumentasi";
+    remove.onclick=()=>{if(busy)return;if(confirm("Hapus kartu dokumentasi ini?")){for(const photo of item.photos)releasePhoto(photo);docs.splice(i,1);renderDocs();}};
+    const actions=document.createElement("div");actions.className="actions";actions.append(remove);row.append(actions);list.append(row);
+  });
+  syncControls();
+}
+$("add-doc").onclick=()=>{if(busy)return;docs.push({title:"",date:"",description:"",photos:[]});renderDocs();};
+function readDocs(){
+  for(const item of docs)for(const photo of item.photos)releasePhoto(photo);
+  docs=Array.from(doc.querySelectorAll("#gallery-grid .doc-card")).map(card=>({
+    title:card.querySelector("h3")?.textContent||"",
+    date:card.querySelector("time")?.getAttribute("datetime")||"",
+    description:card.querySelector(".doc-info p")?.textContent||"",
+    photos:Array.from(card.querySelectorAll("img")).map(img=>({src:img.getAttribute("src")||""})).filter(photo=>photo.src)
+  }));
+  renderDocs();
+}
+function validateDocs(){
+  for(const item of docs){
+    if(!item.title.trim()||!item.date||Number.isNaN(Date.parse(item.date+"T00:00:00Z"))||item.photos.length<1||item.photos.length>MAX_PHOTOS||item.photos.some(photo=>!photo.src&&!photo.upload))
+      throw Error("Setiap dokumentasi wajib memiliki nama kegiatan, tanggal, dan 1–5 foto.");
+  }
+}
+function makeGallery(next,preview){
+  validateDocs();
+  const grid=next.querySelector("#gallery-grid");
+  if(!grid)throw Error("Galeri website tidak ditemukan.");
+  grid.replaceChildren();
+  const ordered=[...docs].sort((a,b)=>b.date.localeCompare(a.date));
+  for(const item of ordered){
+    const card=next.createElement("article");card.className="doc-card";
+    const thumbs=next.createElement("div");thumbs.className="doc-photos";thumbs.setAttribute("aria-label","Foto tambahan "+item.title);
+    item.photos.forEach((photo,j)=>{
+      const src=preview&&photo.objectURL?photo.objectURL:photo.src;
+      if(!src)throw Error("Foto belum diunggah.");
+      const link=next.createElement("a");link.setAttribute("href",src);link.target="_blank";link.rel="noopener";
+      const img=next.createElement("img");img.className=j===0?"doc-cover":"doc-thumb";img.setAttribute("src",src);
+      img.alt=item.title+(item.photos.length>1?" — foto "+(j+1):"");img.loading="lazy";link.append(img);
+      if(j===0)card.append(link);else thumbs.append(link);
+    });
+    if(item.photos.length>1)card.append(thumbs);
+    const info=next.createElement("div");info.className="doc-info";
+    const date=next.createElement("time");date.dateTime=item.date;
+    date.textContent=new Intl.DateTimeFormat("id-ID",{dateStyle:"long",timeZone:"UTC"}).format(new Date(item.date+"T00:00:00Z"));
+    const title=next.createElement("h3");title.textContent=item.title;
+    const count=next.createElement("span");count.className="doc-photo-count";count.textContent=item.photos.length+" foto";
+    const p=next.createElement("p");p.textContent=item.description;
+    info.append(date,title,count,p);card.append(info);grid.append(card);
+  }
+}
+async function uploadDocs(){
+  validateDocs();
+  for(const item of docs)for(const photo of item.photos){
+    if(!photo.upload)continue;
+    const path="images/documentation/"+crypto.randomUUID()+".jpg";
+    const bytes=new Uint8Array(await photo.upload.arrayBuffer());let raw="";
+    for(const b of bytes)raw+=String.fromCharCode(b);
+    await request("/contents/"+path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Upload documentation photo",content:btoa(raw),branch:"main"})});
+    photo.src=path;photo.upload=null;
+  }
+}
 function status(s){$("status").textContent=s}
 function load(html){source=html;doc=new DOMParser().parseFromString(html,"text/html");$("editor").replaceChildren();fields.length=0;for(const [id,title,items] of groups){const section=document.createElement("section");section.id=id;const heading=document.createElement("h2");heading.textContent=title;section.append(heading);for(const [label,selector,attr] of items){const node=doc.querySelector(selector);if(!node)continue;const el=document.createElement(attr?"input":"textarea");if(attr)el.type="url";el.id="field-"+fields.length;const l=document.createElement("label");l.htmlFor=el.id;l.textContent=label;el.value=attr?node.getAttribute(attr):node.innerText||node.textContent; if(selector===".hero h1"||selector===".address")el.value=Array.from(node.childNodes).map(n=>n.nodeName==="BR"?"\n":n.textContent).join("");section.append(l,el);fields.push({el,selector,attr,original:el.value});}$("editor").append(section);}readDocs();}
 function build(preview=false){const next=new DOMParser().parseFromString(source,"text/html");for(const f of fields){if(f.el.value===f.original)continue;const node=next.querySelector(f.selector);if(f.attr){const url=new URL(f.el.value);if(url.protocol!=="https:")throw Error("URL harus menggunakan HTTPS.");node.setAttribute(f.attr,url.href);if(f.selector===".social-card:nth-child(1)")next.querySelector(".gallery-empty a").href=url.href;}else if(f.selector===".hero h1"||f.selector===".address"){node.replaceChildren();f.el.value.split("\n").forEach((line,i)=>{if(i)node.append(document.createElement("br"));const part=i&&f.selector===".hero h1"?document.createElement("em"):document.createTextNode(line);if(part.nodeType===1)part.textContent=line;node.append(part);});}else node.textContent=f.el.value;}makeGallery(next,preview);if(preview){for(const node of next.querySelectorAll("#gallery-grid img,#gallery-grid a")){const attr=node.tagName==="IMG"?"src":"href";const value=node.getAttribute(attr);if(value&&value.startsWith("images/"))node.setAttribute(attr,new URL("../"+value,location.href).href);}}return "<!DOCTYPE html>\n"+next.documentElement.outerHTML}
 async function request(path,options={}){const res=await fetch(api+path,{...options,headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token,...options.headers}});const data=await res.json();if(!res.ok)throw Error(data.message||"GitHub HTTP "+res.status);return data}
 function decode(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)))}
 function encode(s){const bytes=new TextEncoder().encode(s);let raw="";for(const b of bytes)raw+=String.fromCharCode(b);return btoa(raw)}
-$("connect").onclick=async()=>{token=$("token").value.trim();$("token").value="";$("publish").disabled=true;try{if(!token)throw Error("Masukkan token.");const data=await request("/contents/index.html?ref=main");if(!data.sha||!data.content)throw Error("File tidak ditemukan.");sha=data.sha;load(decode(data.content));$("publish").disabled=false;status("Terhubung. Izin tulis akan diperiksa oleh GitHub ketika menyimpan.");}catch(e){token="";sha="";status("Gagal terhubung: "+e.message)}};
-$("logout").onclick=()=>{token="";sha="";$("token").value="";$("publish").disabled=true;status("Akses diputuskan.")};
-$("preview").onclick=()=>{try{$("frame").srcdoc=build(true);$("frame").hidden=false;$("frame").scrollIntoView({behavior:"smooth"});}catch(e){status(e.message)}};
-$("publish").onclick=async()=>{if(!token||!sha||docs.some(d=>d.pending))return;try{if(!confirm("Publikasikan perubahan ke website resmi?"))return;$("publish").disabled=true;await uploadDocs();const html=build();const data=await request("/contents/index.html",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Update website via admin dashboard",content:encode(html),sha,branch:"main"})});sha=data.content.sha;load(html);status("Commit berhasil: "+data.commit.sha.slice(0,7)+". Periksa GitHub Actions untuk status deployment.");}catch(e){status("Gagal menyimpan: "+e.message+". Jika file berubah, hubungkan ulang GitHub dan masukkan kembali perubahan.");}finally{$("publish").disabled=!token}};
-fetch("../index.html",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Website tidak dapat dibaca");return r.text()}).then(load).catch(e=>status(e.message));
+$("connect").onclick=async()=>{
+  if(busy)return;
+  token=$("token").value.trim();$("token").value="";busy=true;syncControls();
+  try{
+    if(!token)throw Error("Masukkan token.");
+    const data=await request("/contents/index.html?ref=main");
+    if(!data.sha||!data.content)throw Error("File tidak ditemukan.");
+    sha=data.sha;load(decode(data.content));
+    status("Terhubung. Izin tulis akan diperiksa oleh GitHub ketika menyimpan.");
+  }catch(e){token="";sha="";status("Gagal terhubung: "+e.message);}
+  finally{busy=false;syncControls();}
+};
+$("logout").onclick=()=>{if(busy)return;token="";sha="";$("token").value="";syncControls();status("Akses diputuskan.");};
+$("preview").onclick=()=>{if(busy)return;try{$("frame").srcdoc=build(true);$("frame").hidden=false;$("frame").scrollIntoView({behavior:"smooth"});}catch(e){status(e.message);}};
+$("publish").onclick=async()=>{
+  if(busy||!token||!sha)return;
+  if(!confirm("Publikasikan perubahan ke website resmi?"))return;
+  busy=true;syncControls();
+  try{
+    validateDocs();status("Mengunggah foto dan menyimpan perubahan...");
+    await uploadDocs();const html=build();
+    const data=await request("/contents/index.html",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:"Update website via admin dashboard",content:encode(html),sha,branch:"main"})});
+    sha=data.content.sha;load(html);
+    status("Commit berhasil: "+data.commit.sha.slice(0,7)+". Periksa GitHub Actions untuk status deployment.");
+  }catch(e){status("Gagal menyimpan: "+e.message+". Jika file berubah, hubungkan ulang GitHub dan masukkan kembali perubahan.");}
+  finally{busy=false;syncControls();}
+};
+syncControls();
+fetch("../index.html",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Website tidak dapat dibaca");return r.text()}).then(load).catch(e=>status(e.message)).finally(()=>{busy=false;syncControls();});
 </script></body></html>
